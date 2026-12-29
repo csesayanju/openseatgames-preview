@@ -1,14 +1,14 @@
 // Steamreach board for the Open Seat Games website. Draws the map and sends moves;
 // the server decides what is legal.
-import { panes } from '../panes.js?v=my973l1d';
+import { panes } from '../panes.js?v=my97rjhx';
 import { COLORS, CN, GOOD, NODES, EDGES, isCity, linkOn, checkLink, linkOptions, deliveries, finalScore,
-  START_SHARES, SHARE_CASH, MAX_SHARES, SHARE_POINTS, BUILDS, MAX_LOCO, CITY_CAP, INCOME_POINTS } from './engine.js?v=my973l1d';
-import { PROLOGUE, GOOD_LORE, LOCO_LORE, SHARE_LORE, NODE_LORE } from './lore.js?v=my973l1d';
-import { DESI, DESI_RW } from './desi.js?v=my973l1d';
-import { BANGLA, BANGLA_RW } from './bangla.js?v=my973l1d';
-import { reword, swapper, wantsEnglish } from '../reword.js?v=my973l1d';
-import { keyboard } from '../keys.js?v=my973l1d';
-import { mover, turnOf } from '../moves.js?v=my973l1d';
+  START_SHARES, SHARE_CASH, MAX_SHARES, SHARE_POINTS, BUILDS, MAX_LOCO, CITY_CAP, INCOME_POINTS } from './engine.js?v=my97rjhx';
+import { PROLOGUE, GOOD_LORE, LOCO_LORE, SHARE_LORE, NODE_LORE } from './lore.js?v=my97rjhx';
+import { DESI, DESI_RW } from './desi.js?v=my97rjhx';
+import { BANGLA, BANGLA_RW } from './bangla.js?v=my97rjhx';
+import { reword, swapper, wantsEnglish } from '../reword.js?v=my97rjhx';
+import { keyboard } from '../keys.js?v=my97rjhx';
+import { mover, turnOf } from '../moves.js?v=my97rjhx';
 
 /** Every player-facing word a look can change. Desi Tadka (Rail Gaadi) lives in desi.js, Bangla (কু ঝিক ঝিক) in bangla.js; map, rules and numbers never change. */
 const CLASSIC = { title: 'Steamreach', cur: '£', companies: 'Railway companies', log: 'The Reach Railway Times', goods: 'Goods', cn: CN, good: GOOD,
