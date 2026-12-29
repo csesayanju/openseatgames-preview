@@ -1,0 +1,207 @@
+/* Kitefall board styles, scoped to .kf. A kite festival on a windy hill: the gust and the trick
+   in the sky on the left with your hand below; status, flyers and scores on the right. */
+.kf{
+  --bg:#EAF1F7; --pane:#F6F9FC; --panel:#FFFFFF; --ink:#1B2433; --muted:#64748B; --line:#D5DFEA; --accent:#4655D4; --accent-ink:#FFFFFF;
+  --r:#D23A4A; --b:#2D7FD3; --y:#D39713; --g:#1E9673; --gold:#D39713; --sky1:#CFE6F7; --sky2:#F3F8FC; --kf-spar:#FFFFFF;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Instrument Sans", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .kf{
+  --bg:#0E131C; --pane:#151C27; --panel:#1C2533; --ink:#E8EEF6; --muted:#97A3B6; --line:#2B3647; --accent:#8C97FF; --accent-ink:#0B0F1E;
+  --r:#F0697A; --b:#62A8F0; --y:#F2C04A; --g:#4CC9A2; --gold:#F2C04A; --sky1:#1A2A40; --sky2:#151C27; color-scheme:dark}}
+:root[data-theme="dark"] .kf{
+  --bg:#0E131C; --pane:#151C27; --panel:#1C2533; --ink:#E8EEF6; --muted:#97A3B6; --line:#2B3647; --accent:#8C97FF; --accent-ink:#0B0F1E;
+  --r:#F0697A; --b:#62A8F0; --y:#F2C04A; --g:#4CC9A2; --gold:#F2C04A; --sky1:#1A2A40; --sky2:#151C27; color-scheme:dark}
+
+.kf{color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.45}
+.kf *{box-sizing:border-box}
+.kf button{font:inherit;color:inherit}
+.kf :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kf .ico{width:1em;height:1em;flex:none;fill:currentColor}
+.kf .c-r{--c:var(--r)}.kf .c-b{--c:var(--b)}.kf .c-y{--c:var(--y)}.kf .c-g{--c:var(--g)}
+
+.kf-board{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.kf-left,.kf-right{display:flex;flex-direction:column;gap:16px;min-width:0}
+.kf-pane{background:var(--pane);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.kf-label{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 10px;display:block}
+.kf-hint{color:var(--muted);font-size:13px;margin:0}
+.kf-status{font-family:var(--display);font-size:22px;font-weight:800;margin:0 0 2px;line-height:1.15}
+.kf-btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:700}
+.kf-btn:hover:not(:disabled){border-color:var(--accent)}
+.kf-btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.kf-btn:disabled{opacity:.45;cursor:not-allowed}
+.kf-actrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.kf-tag{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--muted)}
+
+/* cards */
+.kf-card{--c:var(--muted);position:relative;width:62px;height:88px;border-radius:9px;flex:none;color:#fff;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 82%,#fff),var(--c));border:2px solid color-mix(in srgb,var(--c) 70%,#000);
+  display:grid;place-items:center;box-shadow:0 2px 6px rgb(0 0 0 / .15)}
+.kf-card .ico{width:30px;height:40px;color:#fff;--kf-spar:var(--c)}
+.kf-card .v,.kf-card .v2{position:absolute;font-family:var(--display);font-weight:800;font-size:16px;line-height:1}
+.kf-card .v{left:6px;top:5px}.kf-card .v2{right:6px;bottom:5px;transform:rotate(180deg)}
+.kf-card.gust{box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 70%,transparent),0 2px 6px rgb(0 0 0 / .15)}
+.kf-card.gust::after{content:"";position:absolute;right:-7px;top:-7px;width:16px;height:16px;border-radius:50%;background:var(--gold);border:2px solid var(--panel)}
+.kf-card.win{transform:translateY(-6px) rotate(-3deg)}
+.kf-card.back{--c:var(--accent)}
+.kf-card.empty{background:transparent;border:2px dashed var(--line);box-shadow:none}
+.kf-card.sm{width:44px;height:62px;border-radius:7px}.kf-card.sm .ico{width:22px;height:30px}.kf-card.sm .v,.kf-card.sm .v2{font-size:12px}
+.kf-card.sm.gust::after{width:12px;height:12px;right:-5px;top:-5px}
+
+/* the sky */
+.kf-sky{background:linear-gradient(180deg,var(--sky1),var(--sky2) 70%)}
+.kf-skyhead{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.kf-gust{display:flex;gap:12px;align-items:center}
+.kf-gust>div{display:flex;flex-direction:column;gap:2px}
+.kf-gn{display:inline-flex;align-items:center;gap:6px;font-family:var(--display);font-weight:800;font-size:18px;color:var(--c)}
+.kf-ti{font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.kf-trick{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;padding:20px 8px 8px;min-height:150px;align-items:flex-end}
+.kf-play{display:flex;flex-direction:column;align-items:center;gap:6px}
+.kf-play.in{animation:kf-in .35s ease both}
+.kf-play.old{opacity:.8}
+.kf-play.wait .kf-card.empty{border-color:var(--accent);animation:kf-pulse 1.4s ease-in-out infinite}
+.kf-play.won .kf-pn{color:var(--accent)}
+.kf-pn{font-size:12px;font-weight:700;color:var(--muted);max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@keyframes kf-in{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+@keyframes kf-pulse{50%{border-color:var(--line)}}
+
+/* hand and bidding */
+.kf-hand{display:flex;flex-wrap:wrap;gap:6px}
+.kf-hcard{padding:0;border:none;background:none;cursor:pointer;border-radius:10px;transition:transform .12s}
+.kf-hcard:not(:disabled):hover{transform:translateY(-4px)}
+.kf-hcard.sel{transform:translateY(-10px)}
+.kf-hcard.sel .kf-card{outline:3px solid var(--accent);outline-offset:2px}
+.kf-hcard:disabled{cursor:default}
+.kf-hcard.no .kf-card{filter:grayscale(.75);opacity:.45}
+.kf-bid{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.kf-bids{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.kf-bidn{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:var(--panel);font-family:var(--display);font-weight:800;font-size:17px;cursor:pointer}
+.kf-bidn:hover{border-color:var(--accent)}
+.kf-bidn.sel{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+/* flyers and scores */
+.kf-pl{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--panel);margin-bottom:8px}
+.kf-pl:last-child{margin-bottom:0}
+.kf-pl.cur{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.kf-plh{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.kf-pln{font-weight:700}
+.kf-plp{margin-left:auto;font-family:var(--display);font-weight:800;font-size:20px}
+.kf-plf{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:12px;margin-top:3px}
+.kf-pips{display:inline-flex;gap:3px}
+.kf-pips i{width:11px;height:11px;border-radius:50%;border:2px solid var(--accent)}
+.kf-pips i.on{background:var(--accent)}
+.kf-pips i.over{background:#C2412D;border-color:#C2412D}
+.kf-zero{font-weight:700}
+.kf-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.kf-table th,.kf-table td{padding:4px 6px;text-align:right;border-bottom:1px solid var(--line)}
+.kf-table th:first-child,.kf-table td:first-child{text-align:left;color:var(--muted)}
+.kf-table th{font-size:11px;color:var(--muted);font-weight:700;max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kf-table td.hit{color:var(--g);font-weight:700}.kf-table td.miss{color:var(--r)}
+.kf-table tr.tot td{font-weight:800;border-bottom:none;color:var(--ink)}
+
+.kf-log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:13px;max-height:220px;overflow:auto}
+.kf-log li{color:var(--muted)}
+.kf-log li:first-child{color:var(--ink)}
+.kf-log b{color:var(--ink);font-weight:600}
+.kf details.rules{background:var(--pane);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kf details.rules summary{cursor:pointer;font-weight:700}
+.kf details.rules ul{margin:10px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:5px;max-width:72ch}
+
+.kf-overlay{position:fixed;inset:0;background:rgb(8 12 20 / .55);display:grid;place-items:center;z-index:20;padding:16px}
+.kf-sheet{background:var(--pane);color:var(--ink);border-radius:14px;border:1px solid var(--line);padding:18px;width:min(420px,100%);max-height:90vh;overflow:auto;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 50px rgb(0 0 0 / .3)}
+.kf-sheet h2{font-family:var(--display);margin:0;font-size:22px;line-height:1.15}
+.kf-sheet p{margin:0}
+.kf-sheet .kf-actrow{margin-top:0}
+.kf-results{display:flex;flex-direction:column;gap:6px}
+.kf-results div{display:flex;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.kf-results div:first-child{border-color:var(--gold);font-weight:700}
+@media (prefers-reduced-motion: reduce){.kf-play.in,.kf-play.wait .kf-card.empty{animation:none}.kf-hcard{transition:none}}
+
+@media (max-width:900px){.kf-board{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){
+  .kf-pane{padding:11px}
+  .kf-card{width:50px;height:72px}.kf-card .ico{width:24px;height:32px}.kf-card .v,.kf-card .v2{font-size:13px}
+  .kf-hand{gap:4px}
+  .kf-trick{gap:8px;min-height:120px;padding-top:14px}
+  .kf-gn{font-size:16px}
+  .kf-overlay{align-items:end;padding:0}
+  .kf-sheet{width:100%;border-radius:16px 16px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+}
+.kf-hcard.look:hover{transform:none}
+.kf-play[data-kite]{cursor:pointer}
+
+/* Desi Tadka look (Patangbaazi): a January sky over old-city rooftops, marigold and indigo. Same board. */
+.kf.desi{
+  --bg:#FBF0DD; --pane:#FFF7EA; --panel:#FFFDF8; --ink:#2A1A10; --muted:#7A5E48; --line:#EBD5B5; --accent:#C2410C; --accent-ink:#FFFFFF;
+  --r:#C81E4A; --b:#2B4FB8; --y:#E8770E; --g:#178A4C; --gold:#E0A100; --sky1:#FFD8A0; --sky2:#FFF4E2;
+  --display:"Georgia", "Bricolage Grotesque", serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .kf.desi{
+  --bg:#1A120D; --pane:#231812; --panel:#2C1F17; --ink:#F7E9D7; --muted:#C2A58A; --line:#47331F; --accent:#FB923C; --accent-ink:#1A0E05;
+  --r:#F2557D; --b:#7D9BF5; --y:#FFA046; --g:#47C483; --gold:#F5C542; --sky1:#3A2416; --sky2:#231812}}
+:root[data-theme="dark"] .kf.desi{
+  --bg:#1A120D; --pane:#231812; --panel:#2C1F17; --ink:#F7E9D7; --muted:#C2A58A; --line:#47331F; --accent:#FB923C; --accent-ink:#1A0E05;
+  --r:#F2557D; --b:#7D9BF5; --y:#FFA046; --g:#47C483; --gold:#F5C542; --sky1:#3A2416; --sky2:#231812}
+.kf.desi .kf-sky{position:relative;isolation:isolate;
+  background:linear-gradient(180deg,var(--sky1),var(--sky2) 78%)}
+.kf.desi .kf-sky::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;z-index:-1;pointer-events:none;opacity:.22;background:var(--ink);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 46' preserveAspectRatio='none'%3E%3Cpath d='M0 46V24h18v-8h14v8h10V12h4V6h4v6h4v34h6V20h22v-6h4l6-6 6 6h4v6h10V30h12V16h20v14h8V4h3V0h2v4h3v42h4V22c0-5 6-9 11-9s11 4 11 9v24h6V26h18v-6h12v26z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 46' preserveAspectRatio='none'%3E%3Cpath d='M0 46V24h18v-8h14v8h10V12h4V6h4v6h4v34h6V20h22v-6h4l6-6 6 6h4v6h10V30h12V16h20v14h8V4h3V0h2v4h3v42h4V22c0-5 6-9 11-9s11 4 11 9v24h6V26h18v-6h12v26z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+.kf.desi .kf-card.back{background:repeating-linear-gradient(45deg,#C2410C 0 6px,#E8770E 6px 12px)}
+.kf.desi .kf-card .ico{width:28px;height:38px}
+/* Desi look: the game's name in Devanagari (Tiro Devanagari Hindi) at the top, with a dotted rangoli rule */
+.kf.desi .kf-left::before{content:"पतंगबाज़ी";font-family:"Tiro Devanagari Hindi",serif;font-size:34px;line-height:1.3;color:var(--accent);order:-3;
+  padding:0 4px 6px;margin-bottom:-6px;background:radial-gradient(circle,var(--accent) 1.5px,transparent 2px) left bottom/12px 6px repeat-x}
+
+/* Bangla look (ভোকাট্টা): a clear September sky over north Kolkata's flat roofs on Vishwakarma Puja, in the
+   white and red of a laal-paar sari, with alta red, turmeric and Ganga green kites. Same board. */
+.kf.bangla{
+  --bg:#FAF5EC; --pane:#FFFCF6; --panel:#FFFFFF; --ink:#2A1512; --muted:#7A5D52; --line:#ECD9C8; --accent:#B91C1C; --accent-ink:#FFFFFF;
+  --r:#C62828; --b:#1F5FAF; --y:#D99A06; --g:#2E7D4F; --gold:#D99A06; --sky1:#BFE0F4; --sky2:#FFFCF6;
+  --body:"Instrument Sans", "Hind Siliguri", "Segoe UI", system-ui, sans-serif;
+  --display:"Bricolage Grotesque", "Tiro Bangla", Georgia, serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .kf.bangla{
+  --bg:#150E0D; --pane:#1F1614; --panel:#291D1A; --ink:#F6E9DF; --muted:#BFA394; --line:#43302A; --accent:#F87171; --accent-ink:#1F0707;
+  --r:#F0686A; --b:#6BA6F0; --y:#F2BE3A; --g:#5CC48A; --gold:#F2BE3A; --sky1:#1B2B44; --sky2:#1F1614}}
+:root[data-theme="dark"] .kf.bangla{
+  --bg:#150E0D; --pane:#1F1614; --panel:#291D1A; --ink:#F6E9DF; --muted:#BFA394; --line:#43302A; --accent:#F87171; --accent-ink:#1F0707;
+  --r:#F0686A; --b:#6BA6F0; --y:#F2BE3A; --g:#5CC48A; --gold:#F2BE3A; --sky1:#1B2B44; --sky2:#1F1614}
+.kf.bangla .kf-pane{border-top:3px solid var(--accent)}
+.kf.bangla .kf-label{font-size:12px;letter-spacing:0;text-transform:none}
+.kf.bangla .kf-sky{position:relative;isolation:isolate;background:linear-gradient(180deg,var(--sky1),var(--sky2) 80%)}
+/* flat roofs with parapets, water tanks and stair-rooms (chilekotha), the way north Kolkata looks from a roof */
+.kf.bangla .kf-sky::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;z-index:-1;pointer-events:none;opacity:.2;background:var(--ink);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 46' preserveAspectRatio='none'%3E%3Cpath d='M0 46V22h26v-4h4v4h20V14h16v8h6v-6h3v-2h8v2h3v6h14V18h22v-8h12v8h8v8h10V16h4V8h2v8h4v10h18v-6h6v-5h10v5h18V10h14v10h12v26z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 46' preserveAspectRatio='none'%3E%3Cpath d='M0 46V22h26v-4h4v4h20V14h16v8h6v-6h3v-2h8v2h3v6h14V18h22v-8h12v8h8v8h10V16h4V8h2v8h4v10h18v-6h6v-5h10v5h18V10h14v10h12v26z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+/* card backs: a white laal-paar border with a kantha running stitch */
+.kf.bangla .kf-card.back{background:var(--panel);border:4px solid var(--accent);outline:1.5px dashed var(--accent);outline-offset:-8px}
+.kf.bangla .kf-card.back .ico{color:var(--accent);--kf-spar:var(--panel)}
+.kf.bangla .kf-card .ico{width:28px;height:38px}
+.kf.bangla .kf-card.sm .ico{width:21px;height:28px}
+/* the board's name in Bangla type (Tiro Bangla), with an alpana-style dotted rule under it */
+.kf.bangla .kf-left::before{content:"ভোকাট্টা";font-family:"Tiro Bangla",serif;font-size:34px;line-height:1.3;color:var(--accent);order:-3;
+  padding:0 4px 6px;margin-bottom:-6px;background:radial-gradient(circle,var(--accent) 1.5px,transparent 2px) left bottom/12px 6px repeat-x}
+
+/* phone pass: on touch screens every control is at least 44px to tap (bigger box, or an invisible hit area
+   where the board can't grow); on phones no print is under 12px; reduced motion stops the board's animations */
+@media (pointer:coarse){
+  .kf .kf-btn{min-height:44px}
+  .kf button.lore-btn,.kf button.lore-link{position:relative}
+  .kf button.lore-btn::after,.kf button.lore-link::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+  .kf details.rules>summary{padding-block:12px;margin-block:-12px}
+  .kf .kf-bidn{width:44px;height:44px}
+}
+@media (max-width:900px),(pointer:coarse){
+  .kf .kf-label,.kf .kf-tag,.kf .kf-table th,.kf .kf-pn{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .kf *,.kf *::before,.kf *::after{animation:none!important;transition:none!important}
+}
+/* your turn: what you can tap glows (pf-mine comes from room.js, the glow from platform.css) */
+.kf.pf-mine .kf-bidn,.kf.pf-mine .kf-hcard:not(:disabled):not(.no):not(.look){--glow:var(--accent);animation:pf-glow 1.7s ease-in-out infinite}
+/* on a phone, at a table: everything for a move on one screen (web/phone.js) */
+@media (max-width:560px){
+  .kf[data-ptab] .kf-trick{margin-top:6px}
+  .kf[data-ptab] .kf-actrow{flex-wrap:nowrap;margin-top:8px}
+  .kf[data-ptab] .kf-actrow .kf-hint{font-size:12.5px;line-height:1.25;flex:1 1 0;min-width:0}
+  .kf[data-ptab] .kf-actrow .kf-btn{flex:none}
+}
