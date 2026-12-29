@@ -1,7 +1,7 @@
 // Masterhall's "Watch a round" (played by web/demo.js on the real board, through the real engine): work, deliver, retire a master.
-import { setup, ROUNDS, TOP, SEATS, SQUEEZE, order } from './engine.js?v=my94tb64';
-import { skinOf } from './view.js?v=my94tb64';
-import { seeded, others } from '../demokit.js?v=my94tb64';
+import { setup, ROUNDS, TOP, SEATS, SQUEEZE, order } from './engine.js?v=my95ee5f';
+import { skinOf } from './view.js?v=my95ee5f';
+import { seeded, others } from '../demokit.js?v=my95ee5f';
 
 const SAY = {
   '': {

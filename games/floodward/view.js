@@ -1,16 +1,16 @@
 // Floodward board for the Open Seat Games website. Draws the server's view and sends picks;
 // the server decides what is legal. Everyone picks at once (see engine.js), so the board only
 // shows your own pick and who else has picked, never what.
-import { panes } from '../panes.js?v=my94tb64';
-import { KINDS, HIGH, cardOf, helpOf, threatAt, dryCount, lampFits } from './engine.js?v=my94tb64';
-import { PROLOGUE, LORE } from './lore.js?v=my94tb64';
-import { DESI } from './desi.js?v=my94tb64';
-import { BANGLA } from './bangla.js?v=my94tb64';
-import { swapper, wantsEnglish } from '../reword.js?v=my94tb64';
-import { keyboard } from '../keys.js?v=my94tb64';
-import { SCENE_DEFS } from '../scenery.js?v=my94tb64';
-import { SHAPES, landSVG, floodSVG } from './map.js?v=my94tb64';
-import { mover, turnOf } from '../moves.js?v=my94tb64';
+import { panes } from '../panes.js?v=my95ee5f';
+import { KINDS, HIGH, cardOf, helpOf, threatAt, dryCount, lampFits } from './engine.js?v=my95ee5f';
+import { PROLOGUE, LORE } from './lore.js?v=my95ee5f';
+import { DESI } from './desi.js?v=my95ee5f';
+import { BANGLA } from './bangla.js?v=my95ee5f';
+import { swapper, wantsEnglish } from '../reword.js?v=my95ee5f';
+import { keyboard } from '../keys.js?v=my95ee5f';
+import { SCENE_DEFS } from '../scenery.js?v=my95ee5f';
+import { SHAPES, landSVG, floodSVG } from './map.js?v=my95ee5f';
+import { mover, turnOf } from '../moves.js?v=my95ee5f';
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 /** Every player-facing word. Desi Tadka (Baandh, the Kosi) lives in desi.js, Bangla (বাদাবন, the Sundarbans) in

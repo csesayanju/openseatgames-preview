@@ -1,15 +1,15 @@
 // Shoalhold board for the Open Seat Games website. Draws the server's view and sends moves; the server decides what is
 // legal. The river is one SVG of 37 hexes; the forecast (what a current would do) is worked out here with the engine's
 // own drift(), so what a player sees is exactly what the rules will do.
-import { panes } from '../panes.js?v=my94tb64';
+import { panes } from '../panes.js?v=my95ee5f';
 import { HEXES, NEAR, HEX_NAME, N, STEPS, CROWD, HUT_WORTH, STEADY, STRONG, SETTLERS, HUTS, RIVER_PUSH, DIR_NAME, STRENGTH_NAME, cardDir, cardStrength,
-  combine, forecast, islandsOf, scoreNow, scoringRounds, whyNot, actors } from './engine.js?v=my94tb64';
-import { PROLOGUE, STORIES } from './lore.js?v=my94tb64';
-import { DESI } from './desi.js?v=my94tb64';
-import { BANGLA } from './bangla.js?v=my94tb64';
-import { swapper, wantsEnglish } from '../reword.js?v=my94tb64';
-import { keyboard } from '../keys.js?v=my94tb64';
-import { mover, turnOf } from '../moves.js?v=my94tb64';
+  combine, forecast, islandsOf, scoreNow, scoringRounds, whyNot, actors } from './engine.js?v=my95ee5f';
+import { PROLOGUE, STORIES } from './lore.js?v=my95ee5f';
+import { DESI } from './desi.js?v=my95ee5f';
+import { BANGLA } from './bangla.js?v=my95ee5f';
+import { swapper, wantsEnglish } from '../reword.js?v=my95ee5f';
+import { keyboard } from '../keys.js?v=my95ee5f';
+import { mover, turnOf } from '../moves.js?v=my95ee5f';
 
 const join = (xs, and = 'and') => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} ${and} ${xs[xs.length - 1]}`);
 const s1 = n => (n === 1 ? '' : 's'), hexes = n => `${n} hex${n === 1 ? '' : 'es'}`;
