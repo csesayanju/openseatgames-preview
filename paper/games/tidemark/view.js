@@ -1,13 +1,13 @@
 // Tidemark board for the Open Seat Games website. Draws the server's view and sends moves;
 // the server decides what is legal.
-import { panes } from '../panes.js?v=my9651y1';
-import { GOODS, GN, GN1, HAND, MAX_PRICE, ORDERS, NEWS, DISCOUNT, DOCK_PAY, LEFTOVER, START_COINS, handCount, canFill, saleValue, setBonus, pricesAfterSale, boatCost } from './engine.js?v=my9651y1';
-import { GOOD_LORE, ORDER_LORE } from './lore.js?v=my9651y1';
-import { BANGLA } from './bangla.js?v=my9651y1';
-import { DESI } from './desi.js?v=my9651y1';
-import { reword, swapper, wantsEnglish } from '../reword.js?v=my9651y1';
-import { keyboard } from '../keys.js?v=my9651y1';
-import { mover, turnOf } from '../moves.js?v=my9651y1';
+import { panes } from '../panes.js?v=my973l1d';
+import { GOODS, GN, GN1, HAND, MAX_PRICE, ORDERS, NEWS, DISCOUNT, DOCK_PAY, LEFTOVER, START_COINS, handCount, canFill, saleValue, setBonus, pricesAfterSale, boatCost } from './engine.js?v=my973l1d';
+import { GOOD_LORE, ORDER_LORE } from './lore.js?v=my973l1d';
+import { BANGLA } from './bangla.js?v=my973l1d';
+import { DESI } from './desi.js?v=my973l1d';
+import { reword, swapper, wantsEnglish } from '../reword.js?v=my973l1d';
+import { keyboard } from '../keys.js?v=my973l1d';
+import { mover, turnOf } from '../moves.js?v=my973l1d';
 const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

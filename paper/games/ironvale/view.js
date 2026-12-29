@@ -1,14 +1,14 @@
 // Sootwater board for the Open Seat Games website. Draws the valley map and sends moves;
 // the server decides what is legal.
-import { panes } from '../panes.js?v=my9651y1';
+import { panes } from '../panes.js?v=my973l1d';
 import { TYPES, TN, TILES, ROMAN, NODES, PORTS, EDGES, PORT_LINK, COAL_PRICES, IRON_PRICES, COAL_EMPTY, IRON_EMPTY, LOAN, LOAN_INCOME, MIN_INCOME, CANAL_COST, RAIL_COST, FIRST_SALE_BONUS, ERA_NAME,
-  checkBuild, checkLink, sellable, buildOptions, linkOptions, nextLevel, tileAt, linkOn, linkValue, eraScore, portsFor, network } from './engine.js?v=my9651y1';
-import { PROLOGUE, TYPE_LORE, ERA_LORE, NODE_LORE } from './lore.js?v=my9651y1';
-import { BANGLA } from './bangla.js?v=my9651y1';
-import { DESI } from './desi.js?v=my9651y1';
-import { reword, swapper, wantsEnglish } from '../reword.js?v=my9651y1';
-import { keyboard } from '../keys.js?v=my9651y1';
-import { mover, turnOf } from '../moves.js?v=my9651y1';
+  checkBuild, checkLink, sellable, buildOptions, linkOptions, nextLevel, tileAt, linkOn, linkValue, eraScore, portsFor, network } from './engine.js?v=my973l1d';
+import { PROLOGUE, TYPE_LORE, ERA_LORE, NODE_LORE } from './lore.js?v=my973l1d';
+import { BANGLA } from './bangla.js?v=my973l1d';
+import { DESI } from './desi.js?v=my973l1d';
+import { reword, swapper, wantsEnglish } from '../reword.js?v=my973l1d';
+import { keyboard } from '../keys.js?v=my973l1d';
+import { mover, turnOf } from '../moves.js?v=my973l1d';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const PCOL = ['#D9480F', '#1C7ED6', '#2F9E44', '#AE3EC9'];

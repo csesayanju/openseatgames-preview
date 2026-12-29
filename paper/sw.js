@@ -8,15 +8,15 @@
 //   web/, this file included, so the ?v= stamps below always match the release; tests/sw.test.mjs checks that
 //   every SHELL file exists. The game server (another site), /api/ calls and WebSockets are never cached.
 const CACHE = 'prv-paper';
-const MAX = 100; // entries; the oldest go first, the shell and offline page are never evicted
+const MAX = 130; // entries; the oldest go first, the shell and offline page are never evicted
 const KEEP = ['offline.html', 'icon-192.png', 'favicon.svg'];
 const SHELL = ['./', 'manifest.webmanifest',
-  'platform.css?v=my9651y1', 'config.js?v=my9651y1', 'app.js?v=my9651y1', 'core.js?v=my9651y1',
-  'home.js?v=my9651y1', 'room.js?v=my9651y1', 'looks.js?v=my9651y1', 'stats.js?v=my9651y1',
-  'sfx.js?v=my9651y1', 'covers.js?v=my9651y1', 'homeart.js?v=my9651y1', 'qr.js?v=my9651y1', 'music.js?v=my9651y1',
-  'tour.js?v=my9651y1', 'games/meta.js?v=my9651y1',
-  'busy.js?v=my9651y1', 'games/panes.js?v=my9651y1', 'games/keys.js?v=my9651y1', 'games/reword.js?v=my9651y1',
-  'reviewwords.js?v=my9651y1', 'phone.js?v=my9651y1', 'night.js?v=my9651y1', 'tv.js?v=my9651y1', 'replay.js?v=my9651y1', 'games/motion.js?v=my9651y1', 'games/demos.js?v=my9651y1'];
+  'platform.css?v=my973l1d', 'config.js?v=my973l1d', 'app.js?v=my973l1d', 'core.js?v=my973l1d',
+  'home.js?v=my973l1d', 'room.js?v=my973l1d', 'looks.js?v=my973l1d', 'stats.js?v=my973l1d',
+  'sfx.js?v=my973l1d', 'covers.js?v=my973l1d', 'homeart.js?v=my973l1d', 'qr.js?v=my973l1d', 'music.js?v=my973l1d',
+  'tour.js?v=my973l1d', 'games/meta.js?v=my973l1d',
+  'busy.js?v=my973l1d', 'games/panes.js?v=my973l1d', 'games/keys.js?v=my973l1d', 'games/reword.js?v=my973l1d',
+  'reviewwords.js?v=my973l1d', 'phone.js?v=my973l1d', 'night.js?v=my973l1d', 'tv.js?v=my973l1d', 'replay.js?v=my973l1d', 'games/motion.js?v=my973l1d', 'games/demos.js?v=my973l1d'];
 const abs = u => new URL(u, self.location.href).href;
 const pinned = () => new Set([...KEEP, ...SHELL].map(abs));
 
@@ -25,7 +25,7 @@ function cacheKey(url, mode, scope = self.location.origin) {
   const u = new URL(url);
   if (u.origin !== new URL(scope).origin || !/^https?:$/.test(u.protocol) || u.pathname.includes('/api/')) return null;
   if (mode === 'navigate') return u.origin + u.pathname;
-  if (/\.(js|css|png|svg|webmanifest)$/.test(u.pathname)) return u.origin + u.pathname + u.search;
+  if (/\.(js|css|png|webp|svg|webmanifest)$/.test(u.pathname)) return u.origin + u.pathname + u.search;
   return null;
 }
 

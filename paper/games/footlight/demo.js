@@ -1,9 +1,9 @@
 // Footlight's "Watch a round" (played by web/demo.js on the real board, through the real engine): play the hand, drive, stage, hire.
-import { setup, SHOWS, CARDS, HAND, FAME_GOAL, REWARD_COIN, TOWNS } from './engine.js?v=my9651y1';
-import { DESI } from './desi.js?v=my9651y1';
-import { BANGLA } from './bangla.js?v=my9651y1';
-import { swapper } from '../reword.js?v=my9651y1';
-import { seeded, others } from '../demokit.js?v=my9651y1';
+import { setup, SHOWS, CARDS, HAND, FAME_GOAL, REWARD_COIN, TOWNS } from './engine.js?v=my973l1d';
+import { DESI } from './desi.js?v=my973l1d';
+import { BANGLA } from './bangla.js?v=my973l1d';
+import { swapper } from '../reword.js?v=my973l1d';
+import { seeded, others } from '../demokit.js?v=my973l1d';
 
 const SAY = {
   '': {

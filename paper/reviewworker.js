@@ -1,10 +1,10 @@
 // Runs the game review's analysis (analyse.js) off the page, so the page stays smooth. Each worker takes a share of the work.
-import { analyse } from './analyse.js?v=my9651y1';
+import { analyse } from './analyse.js?v=my973l1d';
 let job = null;
 self.onmessage = async ({ data: d }) => {
   try {
     if (d.more) { if (job) await go(d.more); return; }
-    const g = await import(`./games/${d.id}/engine.js?v=my9651y1`);
+    const g = await import(`./games/${d.id}/engine.js?v=my973l1d`);
     job = analyse(g, d.rec, d.seat, { budget: d.budget, part: d.part, parts: d.parts });
     await go();
   } catch (e) { self.postMessage({ err: String((e && e.message) || e), part: d.part }); }

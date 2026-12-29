@@ -1235,7 +1235,10 @@ a.pf-btn:not(.primary){color:var(--pf-ink)}
   .pf-ava{width:50px;height:50px;font-size:22px}.pf-tablecard .pf-dot{top:36px;left:calc(50% + 12px)}
 }
 
-/* Preview 3, paper theatre: cut sheets, soft real shadows, light from inside */
+/* ======================================================================================================
+   Paper theatre: cut sheets, soft real shadows, light from inside.
+   --pp-grain the paper, --pp-sh the shadow of a piece of card lying on it.
+   ====================================================================================================== */
 :root{--pf-band:#1F5A4E;--pf-band2:#174539;--pf-pop:#FFCF5C;--pf-pop-ink:#3A2200;--pf-r:14px;--pp-sh:0 1px 0 rgb(255 255 255 / .35) inset,0 2px 3px rgb(40 16 8 / .22),0 10px 20px -6px rgb(40 16 8 / .38);
   --pp-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .1 0 0 0 0 .05 .5 0 0 0 -.19'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
 :root:not([data-look]){--pf-bg:#F4EAD9;--pf-surface:#FFFAF0;--pf-line:#E2D3BA}
@@ -1271,3 +1274,18 @@ html,body{overflow-x:clip}
 .pf-sheet-art,.pf-banner.has-art{background:var(--pp-grain),var(--pf-band)!important}
 /* ready pictures on the shelf */
 .pf-still>:is(img,svg){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pf-scene .ps{filter:drop-shadow(0 -.6px 0 rgb(255 255 255 / .35)) drop-shadow(1px 2.500px 2px rgb(30 10 12 / .42))}
+/* pop-ups: a sheet of card, with a strip of the band along the top */
+.pf-ask-card,:root[data-look] .pf-ask-card{border:0;border-radius:12px;background:var(--pp-grain),var(--pf-surface);box-shadow:0 1px 0 rgb(255 255 255 / .3) inset,0 3px 5px rgb(30 12 6 / .35),0 26px 50px -10px rgb(30 12 6 / .6)}
+.pf-ask-card>h2:first-child{margin-top:0}
+.pf-ticket,.pf-tablecard,.pf-main .pf-card,:root[data-look] .pf-main .pf-card{border-color:transparent;background-image:var(--pp-grain);box-shadow:var(--pp-sh)}
+.pf-bigcode i{box-shadow:0 1px 0 rgb(255 255 255 / .5) inset,0 3px 5px rgb(40 16 8 / .4)}
+.pf-chip,.pf-facts span{background-image:var(--pp-grain)}
+/* in a game: every panel is a sheet of card on the table, every player's card and button a smaller piece on it */
+.pf-ingame :is([class$="-pane"],[class*="-pane "],.pane){background-image:var(--pp-grain);border-color:color-mix(in srgb,var(--line,var(--pf-line)) 45%,transparent);box-shadow:var(--pp-sh)}
+.pf-ingame :is([class$="-pl"],[class*="-pl "],.gh .pl){box-shadow:0 1px 2px rgb(40 16 8 / .28)}
+.pf-ingame :is([class$="-btn"],[class*="-btn "]):not(.pf-btn,.lore-btn,:disabled){box-shadow:0 1px 0 rgb(255 255 255 / .22) inset,0 2px 4px rgb(40 16 8 / .3)}
+@media (max-width:640px){.pf-ingame :is([class$="-pane"],[class*="-pane "],.pane){box-shadow:0 2px 6px rgb(40 16 8 / .3)}}
+.pf-btn:where(:not(.primary,.pf-wa)){background-color:color-mix(in srgb,var(--pf-surface) 84%,#DDB97C);border-color:color-mix(in srgb,var(--pf-ink) 13%,transparent)}
+.pf-main .pf-card:has(#pf-games-h),:root[data-look] .pf-main .pf-card:has(#pf-games-h){background:none;box-shadow:none}
+.pf-res-head{background:var(--pp-grain),var(--pf-band)}
