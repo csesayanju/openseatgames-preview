@@ -1,17 +1,17 @@
 // Railspan board for the Open Seat Games website. Draws the server's view and sends moves; the server decides what is
 // legal. Claiming a route is always two taps: a track on the map (or a city, or a line in the list), then how to pay.
-import { panes } from '../panes.js?v=my95ee5f';
+import { panes } from '../panes.js?v=my96cvm9';
 import {
   COLORS, OPEN, SWEEP, TRAINS, QUICK_TRAINS, LOW_TRAINS, LONGEST, DRAW, START_TICKETS, START_KEEP, QUICK_TICKETS, QUICK_KEEP, DOUBLES_FROM,
   CITY, ROUTES, ADJ, TICKETS, routePoints, closed, payments, ticketDone,
-} from './engine.js?v=my95ee5f';
-import { mapSVG, MARK } from './map.js?v=my95ee5f';
-import { PROLOGUE, CITY_LORE } from './lore.js?v=my95ee5f';
-import { DESI } from './desi.js?v=my95ee5f';
-import { BANGLA } from './bangla.js?v=my95ee5f';
-import { swapper, wantsEnglish } from '../reword.js?v=my95ee5f';
-import { keyboard } from '../keys.js?v=my95ee5f';
-import { mover, turnOf } from '../moves.js?v=my95ee5f';
+} from './engine.js?v=my96cvm9';
+import { mapSVG, MARK } from './map.js?v=my96cvm9';
+import { PROLOGUE, CITY_LORE } from './lore.js?v=my96cvm9';
+import { DESI } from './desi.js?v=my96cvm9';
+import { BANGLA } from './bangla.js?v=my96cvm9';
+import { swapper, wantsEnglish } from '../reword.js?v=my96cvm9';
+import { keyboard } from '../keys.js?v=my96cvm9';
+import { mover, turnOf } from '../moves.js?v=my96cvm9';
 
 const s1 = n => (n === 1 ? '' : 's');
 const COLOR = { r: 'red', b: 'blue', g: 'green', y: 'yellow', v: 'violet', k: 'black', w: 'wild' };

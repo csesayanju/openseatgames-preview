@@ -7,16 +7,16 @@
 // The app shell (SHELL) is fetched on install. tools/stamp.mjs rewrites every quoted '*.js' / '*.css' path in
 //   web/, this file included, so the ?v= stamps below always match the release; tests/sw.test.mjs checks that
 //   every SHELL file exists. The game server (another site), /api/ calls and WebSockets are never cached.
-const CACHE = 'osg-2';
+const CACHE = 'prv-poster';
 const MAX = 100; // entries; the oldest go first, the shell and offline page are never evicted
 const KEEP = ['offline.html', 'icon-192.png', 'favicon.svg'];
 const SHELL = ['./', 'manifest.webmanifest',
-  'platform.css?v=my95ee5f', 'config.js?v=my95ee5f', 'app.js?v=my95ee5f', 'core.js?v=my95ee5f',
-  'home.js?v=my95ee5f', 'room.js?v=my95ee5f', 'looks.js?v=my95ee5f', 'stats.js?v=my95ee5f',
-  'sfx.js?v=my95ee5f', 'covers.js?v=my95ee5f', 'homeart.js?v=my95ee5f', 'qr.js?v=my95ee5f', 'music.js?v=my95ee5f',
-  'tour.js?v=my95ee5f', 'games/meta.js?v=my95ee5f',
-  'busy.js?v=my95ee5f', 'games/panes.js?v=my95ee5f', 'games/keys.js?v=my95ee5f', 'games/reword.js?v=my95ee5f',
-  'reviewwords.js?v=my95ee5f', 'phone.js?v=my95ee5f', 'night.js?v=my95ee5f', 'tv.js?v=my95ee5f', 'replay.js?v=my95ee5f', 'games/motion.js?v=my95ee5f', 'games/demos.js?v=my95ee5f'];
+  'platform.css?v=my96cvm9', 'config.js?v=my96cvm9', 'app.js?v=my96cvm9', 'core.js?v=my96cvm9',
+  'home.js?v=my96cvm9', 'room.js?v=my96cvm9', 'looks.js?v=my96cvm9', 'stats.js?v=my96cvm9',
+  'sfx.js?v=my96cvm9', 'covers.js?v=my96cvm9', 'homeart.js?v=my96cvm9', 'qr.js?v=my96cvm9', 'music.js?v=my96cvm9',
+  'tour.js?v=my96cvm9', 'games/meta.js?v=my96cvm9',
+  'busy.js?v=my96cvm9', 'games/panes.js?v=my96cvm9', 'games/keys.js?v=my96cvm9', 'games/reword.js?v=my96cvm9',
+  'reviewwords.js?v=my96cvm9', 'phone.js?v=my96cvm9', 'night.js?v=my96cvm9', 'tv.js?v=my96cvm9', 'replay.js?v=my96cvm9', 'games/motion.js?v=my96cvm9', 'games/demos.js?v=my96cvm9'];
 const abs = u => new URL(u, self.location.href).href;
 const pinned = () => new Set([...KEEP, ...SHELL].map(abs));
 
@@ -58,7 +58,7 @@ self.addEventListener('install', e => {
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(ks => Promise.all(ks.filter(k => k.startsWith('osg-') && k !== CACHE).map(k => caches.delete(k))))
+    .then(ks => Promise.all(ks.filter(k => k.startsWith('prv-poster') && k !== CACHE).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
