@@ -1,16 +1,16 @@
 // Floodward board for the Open Seat Games website. Draws the server's view and sends picks;
 // the server decides what is legal. Everyone picks at once (see engine.js), so the board only
 // shows your own pick and who else has picked, never what.
-import { panes } from '../panes.js?v=myagzagj';
-import { KINDS, HIGH, cardOf, helpOf, threatAt, dryCount, lampFits } from './engine.js?v=myagzagj';
-import { PROLOGUE, LORE } from './lore.js?v=myagzagj';
-import { DESI } from './desi.js?v=myagzagj';
-import { BANGLA } from './bangla.js?v=myagzagj';
-import { swapper, wantsEnglish } from '../reword.js?v=myagzagj';
-import { keyboard } from '../keys.js?v=myagzagj';
-import { sceneDefs } from '../scenery.js?v=myagzagj';
-import { PIECES_FW, SHAPES, landSVG, floodSVG } from './map.js?v=myagzagj';
-import { mover, turnOf } from '../moves.js?v=myagzagj';
+import { panes } from '../panes.js?v=myahwean';
+import { KINDS, HIGH, cardOf, helpOf, threatAt, dryCount, lampFits } from './engine.js?v=myahwean';
+import { PROLOGUE, LORE } from './lore.js?v=myahwean';
+import { DESI } from './desi.js?v=myahwean';
+import { BANGLA } from './bangla.js?v=myahwean';
+import { swapper, wantsEnglish } from '../reword.js?v=myahwean';
+import { keyboard } from '../keys.js?v=myahwean';
+import { sceneDefs } from '../scenery.js?v=myahwean';
+import { PIECES_FW, SHAPES, landSVG, floodSVG } from './map.js?v=myahwean';
+import { mover, turnOf } from '../moves.js?v=myahwean';
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 /** Every player-facing word. Desi Tadka (Baandh, the Kosi) lives in desi.js, Bangla (বাদাবন, the Sundarbans) in
@@ -181,6 +181,7 @@ export function mount(el, ctx) {
         ? `<li style="${at(i)}"><button type="button" class="${cls}" data-to="${i}" aria-pressed="${selTo === i}" aria-label="${esc(label)}">${body}</button></li>`
         : `<li style="${at(i)}"><div class="${cls}" role="group" aria-label="${esc(label)}">${body}</div></li>`;
     }).join('')}</ol>`;
+    apart();
 
     // your hand and the pick
     if (you < 0) { $('hand').innerHTML = ''; $('act').innerHTML = ''; }
@@ -242,6 +243,23 @@ export function mount(el, ctx) {
     }
     root.innerHTML = '';
   }
+
+  // on the tall (phone) map a full sign can reach the next village: the signs of one bank move apart, so that every name stays in view
+  function apart() {
+    const box = el.querySelector('.fw-map'); if (!box) return; // the board has just been cleared
+    const all = [...box.querySelectorAll('.fw-villages > li')];
+    all.forEach(li => { li.style.marginTop = li.style.zIndex = ''; });
+    if (!all.length || getComputedStyle(box.querySelector('.fw-land.tall')).display === 'none') return;
+    const H = box.clientHeight, one = all.map(li => ({ li, y: li.offsetTop, h: li.offsetHeight, x: li.offsetLeft }));
+    for (const left of [true, false]) {
+      const bank = one.filter(o => (o.x < box.clientWidth / 2) === left).sort((a, b) => a.y - b.y); let from = 3;
+      const gap = Math.min(5, (H - 6 - bank.reduce((n, o) => n + o.h, 0)) / Math.max(1, bank.length - 1)); // no room: each sign lies over the foot of the one above
+      bank.forEach((o, i) => { if (gap < 0) o.li.style.zIndex = i + 1; o.to = Math.max(o.y, from); from = o.to + o.h + gap; });
+      let end = H - 3; bank.reverse().forEach(o => { o.to = Math.min(o.to, end - o.h); end = o.to - gap; });
+      bank.forEach(o => { if (Math.abs(o.to - o.y) > 1) o.li.style.marginTop = `${Math.round(o.to - o.y)}px`; });
+    }
+  }
+  if (window.ResizeObserver) new ResizeObserver(apart).observe(el.querySelector('.fw-map'));
 
   // what just happened: lamps go out to their villages; then every card sent arrives at once, and a village holds or floods
   const moves = mover(el, { you: () => R().you, show(e, k, a, b) {

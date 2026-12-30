@@ -1,7 +1,7 @@
 // Illustrated How to play slides for Steamreach (shown by tour.js beside the part of the board each one is about, `sel`,
 // or on the How to play page beside the matching rule, `page`). The pictures are a made-up stretch of the Reach.
-import { BUILDS, SHARE_CASH, SHARE_POINTS, INCOME_POINTS, MAX_LOCO } from './engine.js?v=myagzagj';
-import { PCOL, GCOL } from './view.js?v=myagzagj';
+import { BUILDS, SHARE_CASH, SHARE_POINTS, INCOME_POINTS, MAX_LOCO } from './engine.js?v=myahwean';
+import { PCOL, GCOL } from './view.js?v=myahwean';
 
 // A little line: 5 places in a row, a few above.
 const P = [[40, 95], [130, 60], [225, 95], [320, 60], [400, 95]];
@@ -73,9 +73,9 @@ export const slides = [
   },
 ];
 
-import { wantsEnglish } from '../reword.js?v=myagzagj';
-import { SLIDES_BN, CAPS_BN } from './bangla.js?v=myagzagj';
-import { SLIDES_DESI, CAPS_DESI } from './desi.js?v=myagzagj';
+import { wantsEnglish } from '../reword.js?v=myahwean';
+import { SLIDES_BN, CAPS_BN } from './bangla.js?v=myahwean';
+import { SLIDES_DESI, CAPS_DESI } from './desi.js?v=myahwean';
 
 /** The slides in a table's look ('' classic, 'desi' Rail Gaadi, 'bangla' কু ঝিক ঝিক): the look's own slides and captions,
  *  and its currency in the pictures (drawings unchanged). */

@@ -1,17 +1,17 @@
 // Deedham board for the Open Seat Games website. Draws the server's view and sends moves; the server decides what is
 // legal. The lane is a ring of buttons, 7 across and 9 down, with the dice and the turn's choices in the middle, so a
 // phone needs no scrolling to take a turn. Tap any space to read its deed. Trading is the shared panel in ../tradeview.js.
-import { panes } from '../panes.js?v=myagzagj';
+import { panes } from '../panes.js?v=myahwean';
 import { SPACES, DEEDS, GROUPS, BRIDGES, POST, KEPT, START, FIRST, WAGE, LOAN, OFFERS, TOP, TOLL, FAVOUR, STROLL, ROUNDS, QUICK_ROUNDS,
-  actors, deedsOf, holder, rentOf, worth, whyNot, sellPrice, stockOf } from './engine.js?v=myagzagj';
-import { PROLOGUE, STORIES } from './lore.js?v=myagzagj';
-import { DESI } from './desi.js?v=myagzagj';
-import { BANGLA } from './bangla.js?v=myagzagj';
-import { tradeDesk, TRADE_CSS, TRADE_WORDS, ONE_WORDS } from '../tradeview.js?v=myagzagj';
-import { swapper, wantsEnglish } from '../reword.js?v=myagzagj';
-import { keyboard } from '../keys.js?v=myagzagj';
-import { SCENE_DEFS, puts, sheet, blob, keep } from '../scenery.js?v=myagzagj';
-import { mover, turnOf } from '../moves.js?v=myagzagj';
+  actors, deedsOf, holder, rentOf, worth, whyNot, sellPrice, stockOf } from './engine.js?v=myahwean';
+import { PROLOGUE, STORIES } from './lore.js?v=myahwean';
+import { DESI } from './desi.js?v=myahwean';
+import { BANGLA } from './bangla.js?v=myahwean';
+import { tradeDesk, TRADE_CSS, TRADE_WORDS, ONE_WORDS } from '../tradeview.js?v=myahwean';
+import { swapper, wantsEnglish } from '../reword.js?v=myahwean';
+import { keyboard } from '../keys.js?v=myahwean';
+import { SCENE_DEFS, puts, sheet, blob, keep } from '../scenery.js?v=myahwean';
+import { mover, turnOf } from '../moves.js?v=myahwean';
 
 const s1 = n => (n === 1 ? '' : 's');
 const andList = xs => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);

@@ -1,14 +1,14 @@
 // Glasshouse board for the Open Seat Games website. Draws the server's view of the game
 // and sends moves; the server decides what is legal.
-import { panes } from '../panes.js?v=myagzagj';
-import { EL, ALL, EN, TIER, WIN, QUICK_WIN, CAT, NATS, bonus, ntok, points, canAfford, canMove, takeValid } from './engine.js?v=myagzagj';
-import { PLANT_SPRITES, plantSVG, natPortrait } from './plants.js?v=myagzagj';
-import { PLANT_LORE, NAT_LORE, TIER_LORE } from './lore.js?v=myagzagj';
-import { BANGLA } from './bangla.js?v=myagzagj';
-import { DESI } from './desi.js?v=myagzagj';
-import { reword, swapper, wantsEnglish } from '../reword.js?v=myagzagj';
-import { keyboard } from '../keys.js?v=myagzagj';
-import { mover, turnOf } from '../moves.js?v=myagzagj';
+import { panes } from '../panes.js?v=myahwean';
+import { EL, ALL, EN, TIER, WIN, QUICK_WIN, CAT, NATS, bonus, ntok, points, canAfford, canMove, takeValid } from './engine.js?v=myahwean';
+import { PLANT_SPRITES, plantSVG, natPortrait } from './plants.js?v=myahwean';
+import { PLANT_LORE, NAT_LORE, TIER_LORE } from './lore.js?v=myahwean';
+import { BANGLA } from './bangla.js?v=myahwean';
+import { DESI } from './desi.js?v=myahwean';
+import { reword, swapper, wantsEnglish } from '../reword.js?v=myahwean';
+import { keyboard } from '../keys.js?v=myahwean';
+import { mover, turnOf } from '../moves.js?v=myahwean';
 
 const ico = k => `<svg class="ico" aria-hidden="true"><use href="#gh-i-${k}"/></svg>`;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

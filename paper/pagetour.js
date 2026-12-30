@@ -2,12 +2,12 @@
 // illustrated How to play slides (games/<id>/howto.js, the same ones players see on the board),
 // each one beside the rule on this page that it pictures. Opens by itself the first time a device
 // visits one of these pages; the header Tour button replays it.
-import { startTour, tourSeen } from './tour.js?v=myagzagj';
-import { wordsIn } from './coach.js?v=myagzagj';
-import { DEMOS } from './games/demos.js?v=myagzagj';
-import { cover } from './covers.js?v=myagzagj';
-import { trackVisit } from './stats.js?v=myagzagj';
-import { siteLook, setSiteLook, applyLook, mountLookPicker } from './looks.js?v=myagzagj';
+import { startTour, tourSeen } from './tour.js?v=myahwean';
+import { wordsIn } from './coach.js?v=myahwean';
+import { DEMOS } from './games/demos.js?v=myahwean';
+import { cover } from './covers.js?v=myahwean';
+import { trackVisit } from './stats.js?v=myahwean';
+import { siteLook, setSiteLook, applyLook, mountLookPicker } from './looks.js?v=myahwean';
 trackVisit('/' + (location.pathname.split('/').filter(p => p && p !== 'index.html').pop() || '') + '/');
 
 // the site's look colours this page too, and can be changed from the header
@@ -41,10 +41,10 @@ function load() {
   if (ready) return ready;
   if (!ROOT[id]) return (ready = Promise.resolve({ slides: [] }));
   if (!document.querySelector(`link[data-game="${id}"]`)) {
-    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `../games/${id}/${id}.css?v=myagzagj`; l.dataset.game = id;
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `../games/${id}/${id}.css?v=myahwean`; l.dataset.game = id;
     document.head.appendChild(l);
   }
-  ready = Promise.all([import(`./games/${id}/howto.js?v=myagzagj`), import(`./games/${id}/view.js?v=myagzagj`)]).then(([h, v]) => {
+  ready = Promise.all([import(`./games/${id}/howto.js?v=myahwean`), import(`./games/${id}/view.js?v=myahwean`)]).then(([h, v]) => {
     if (v.ICONS && !document.getElementById('pf-howto-icons')) {
       const d = document.createElement('div'); d.id = 'pf-howto-icons'; d.innerHTML = v.ICONS; document.body.appendChild(d);
     }
@@ -85,7 +85,7 @@ if (banner && cover(id)) { banner.insertAdjacentHTML('afterbegin', `<span class=
     const b = document.createElement('button'), label = () => { b.textContent = `▶ ${{ '': 'Watch a round', desi: 'Ek round dekho', bangla: 'এক রাউন্ড দেখো' }[lookNow()]}`; };
     b.type = 'button'; b.className = 'pf-btn'; b.id = 'pf-watchdemo'; label();
     new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'data-look'] });
-    b.addEventListener('click', () => import('./demo.js?v=myagzagj').then(d => d.playDemo({ id, skin: lookNow(), name: name.trim(), onRules: go,
+    b.addEventListener('click', () => import('./demo.js?v=myahwean').then(d => d.playDemo({ id, skin: lookNow(), name: name.trim(), onRules: go,
       onPlay: () => { const a = document.querySelector('.pf-cta-bots') || cta; if (a) location.href = a.href; } })).catch(go));
     const learn = document.createElement('a'), book = document.createElement('a'), words = () => { const w = wordsIn(lookNow()); learn.textContent = `🎓 ${w.learn}`; book.textContent = w.book; };
     learn.className = book.className = 'pf-btn'; learn.href = `../?learn=${id}`; book.href = `../rules/?game=${id}`; words();
@@ -97,4 +97,4 @@ document.getElementById('pf-tour').addEventListener('click', go);
 if (!tourSeen(KEY)) setTimeout(go, 400);
 
 // Installable app and a friendly offline page (see sw.js).
-if ('serviceWorker' in navigator) { const sw = () => { navigator.serviceWorker.register(new URL('./sw.js?v=myagzagj', import.meta.url)).catch(() => {}); }; if (document.readyState === 'complete') sw(); else addEventListener('load', sw); }
+if ('serviceWorker' in navigator) { const sw = () => { navigator.serviceWorker.register(new URL('./sw.js?v=myahwean', import.meta.url)).catch(() => {}); }; if (document.readyState === 'complete') sw(); else addEventListener('load', sw); }

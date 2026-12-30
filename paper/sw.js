@@ -11,12 +11,12 @@ const CACHE = 'prv-paper';
 const MAX = 130; // entries; the oldest go first, the shell and offline page are never evicted
 const KEEP = ['offline.html', 'icon-192.png', 'favicon.svg'];
 const SHELL = ['./', 'manifest.webmanifest',
-  'platform.css?v=myagzagj', 'config.js?v=myagzagj', 'app.js?v=myagzagj', 'core.js?v=myagzagj',
-  'home.js?v=myagzagj', 'room.js?v=myagzagj', 'looks.js?v=myagzagj', 'stats.js?v=myagzagj',
-  'sfx.js?v=myagzagj', 'covers.js?v=myagzagj', 'homeart.js?v=myagzagj', 'qr.js?v=myagzagj', 'music.js?v=myagzagj',
-  'tour.js?v=myagzagj', 'games/meta.js?v=myagzagj',
-  'busy.js?v=myagzagj', 'games/panes.js?v=myagzagj', 'games/keys.js?v=myagzagj', 'games/reword.js?v=myagzagj',
-  'reviewwords.js?v=myagzagj', 'phone.js?v=myagzagj', 'night.js?v=myagzagj', 'tv.js?v=myagzagj', 'replay.js?v=myagzagj', 'games/motion.js?v=myagzagj', 'games/demos.js?v=myagzagj'];
+  'platform.css?v=myahwean', 'config.js?v=myahwean', 'app.js?v=myahwean', 'core.js?v=myahwean',
+  'home.js?v=myahwean', 'room.js?v=myahwean', 'looks.js?v=myahwean', 'stats.js?v=myahwean',
+  'sfx.js?v=myahwean', 'covers.js?v=myahwean', 'homeart.js?v=myahwean', 'qr.js?v=myahwean', 'music.js?v=myahwean',
+  'tour.js?v=myahwean', 'games/meta.js?v=myahwean',
+  'busy.js?v=myahwean', 'games/panes.js?v=myahwean', 'games/keys.js?v=myahwean', 'games/reword.js?v=myahwean',
+  'reviewwords.js?v=myahwean', 'phone.js?v=myahwean', 'night.js?v=myahwean', 'tv.js?v=myahwean', 'replay.js?v=myahwean', 'games/motion.js?v=myahwean', 'games/demos.js?v=myahwean'];
 const abs = u => new URL(u, self.location.href).href;
 const pinned = () => new Set([...KEEP, ...SHELL].map(abs));
 
