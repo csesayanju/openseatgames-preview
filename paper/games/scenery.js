@@ -54,6 +54,7 @@ export const sceneDefs = (extra = {}) => `<svg style="position:absolute;width:0;
 .sc-t0,.sc-t1,.sc-t2,.sc-t3{stroke:var(--sc-edge,rgb(255 248 228 / .6));stroke-width:.8}.sc-t0{fill:var(--t0)}.sc-t1{fill:var(--t1)}.sc-t2{fill:var(--t2)}.sc-t3{fill:var(--t3)}
 .sc .sh{opacity:var(--sc-dim,.3)}.sc .sh *{fill:var(--sc-cast,#2a1608)!important;stroke:var(--sc-cast,#2a1608)!important}.sc .sh .k{fill:none!important}
 .sc-under{fill:var(--sc-cast,#2a1608);opacity:var(--sc-dim,.3)}.sc-under.ln{fill:none;stroke:var(--sc-cast,#2a1608);stroke-linecap:round;stroke-linejoin:round}
+.sc-far{--sc-wall:var(--sc-far1);--sc-wall2:var(--sc-far2);--sc-roof:var(--sc-far2);--sc-roof2:var(--sc-far2);--sc-stone:var(--sc-far1);--sc-leaf:var(--sc-far1);--sc-leaf2:var(--sc-far2);--sc-trunk:var(--sc-far2);--sc-door:var(--sc-far2);--sc-hay:var(--sc-far1);--sc-ink:var(--sc-far2);--sc-win:var(--sc-farwin,var(--sc-far1));--sc-dim:0;--sc-edge:rgb(255 248 228 / .16)}
 .sc-c1,.sc-c2,.sc-c3{stroke:var(--sc-edge,rgb(255 248 228 / .6));stroke-width:.8}.sc-c1{fill:color-mix(in srgb,var(--sc-grass,#cfdcaa) 66%,var(--sc-hill,#a9bd7c))}.sc-c2{fill:color-mix(in srgb,var(--sc-grass,#cfdcaa) 30%,var(--sc-hill,#a9bd7c))}.sc-c3{fill:color-mix(in srgb,var(--sc-hill,#a9bd7c) 82%,var(--sc-hill2,#93aa69))}
 .sc-f1,.sc-f2{stroke:var(--sc-edge,rgb(255 248 228 / .6));stroke-width:1}.sc-f1{fill:var(--sc-frame,color-mix(in srgb,var(--sc-grass,#cfdcaa) 38%,var(--sc-leaf2,#5c8253)))}.sc-f2{fill:var(--sc-frame2,color-mix(in srgb,var(--sc-frame,var(--sc-leaf2,#5c8253)) 55%,var(--sc-grass,#cfdcaa)))}
 .sc-deep{fill:color-mix(in srgb,var(--sc-water,#9cc7d8) 72%,var(--sc-cast,#1b3f55))}.sc-deep.ln{fill:none;stroke:color-mix(in srgb,var(--sc-water,#9cc7d8) 72%,var(--sc-cast,#1b3f55));stroke-linecap:round;stroke-linejoin:round}.sc-glint{fill:color-mix(in srgb,var(--sc-water,#9cc7d8) 82%,#fff)}.sc-beach{fill:var(--sc-shore,#e9dcb4);stroke:var(--sc-edge,rgb(255 248 228 / .6));stroke-width:.8}
@@ -62,7 +63,8 @@ export const sceneDefs = (extra = {}) => `<svg style="position:absolute;width:0;
 .sc-road{fill:none;stroke:var(--sc-road,#f1e2bd);stroke-linejoin:round;stroke-linecap:round}.sc-kerb{fill:none;stroke:var(--sc-kerb,#b99d6b);stroke-linejoin:round;stroke-linecap:round}
 .sc-wave{fill:none;stroke:var(--sc-wave,#fff);stroke-width:1.6;stroke-linecap:round;opacity:.65}
 .sc-field{fill:var(--sc-field,#dfd48f)}.sc-field2{fill:var(--sc-field2,#bccf87)}.sc-field,.sc-field2{stroke:var(--sc-edge,rgb(255 248 228 / .6));stroke-width:.8}.sc-rows{fill:none;stroke:var(--sc-ink,#4a3b2a);stroke-width:1;opacity:.16}
-.sc-man .b{fill:var(--w);stroke:#fff8e6;stroke-width:1.4}.sc-man .z{fill:#000;opacity:.25}.sc-man text{font:800 12.5px var(--body);text-anchor:middle;fill:var(--man-ink,#fff)}
+.sc-man .b{fill:var(--w);stroke:var(--sc-edge,#2a1608);stroke-width:1.8}.sc-man .z{fill:#000;opacity:.25}.sc-man text{font:800 12.5px var(--body);text-anchor:middle;fill:var(--man-ink,#fff)}
+.sc-ride .b{fill:var(--w);stroke:var(--sc-edge,#2a1608);stroke-width:1.8;stroke-linejoin:round}.sc-ride .u{fill:var(--sc-cast,#2a1608);opacity:.4}.sc-ride .o{fill:#2a2230;stroke:#fff8e6;stroke-width:1.4}.sc-ride .p{fill:#fff8e6;stroke:#2a2230;stroke-width:.8}.sc-ride text{font:800 13px var(--body);text-anchor:middle;fill:#1d1626}
 .sc-plank{fill:var(--sc-stone,#ddd3c0);stroke:var(--sc-ink,#4a3b2a);stroke-width:1}
 </style>`;
 export const SCENE_DEFS = sceneDefs();
@@ -114,6 +116,8 @@ export function tiers(W, H, n, { amp = 8, len = 60, k = 1, cls = ['sc-t0', 'sc-t
 }
 /** Distance from a place to a straight piece of way. */
 export const beside = ([a, b], [c, d], x, y) => { const u = c - a, v = d - b, t = Math.max(0, Math.min(1, ((x - a) * u + (y - b) * v) / (u * u + v * v || 1))); return Math.hypot(x - a - u * t, y - b - v * t); };
+/** The skyline: a row of pieces far away, cut from two papers (--sc-far1, --sc-far2) with their windows lit, standing on y. dy: how much they go up and down. */
+export const far = (W, y, kinds, { gap = 46, s = 1.2, k = 1, dy = 8 } = {}) => `<g class="sc-far">${Array.from({ length: Math.ceil(W / gap) + 1 }, (_, i) => put(kinds[Math.floor(noise(k * 7 + i) * kinds.length)], i * gap + noise(k * 11 + i) * gap * 0.3 - gap * 0.2, y + noise(k * 13 + i) * dy, s * (0.85 + noise(k * 17 + i) * 0.4))).join('')}</g>`;
 /** Keeps a drawing that never changes, so that a board drawn again at every tap does not work it out again. */
 const kept = new Map();
 export const keep = (key, make) => { if (!kept.has(key)) kept.set(key, make()); return kept.get(key); };
@@ -180,3 +184,9 @@ export function traveller({ find, route, time = () => 900 }) {
 export const markOf = (names, i) => { const L = names.map(n => ([...String(n).trim()][0] || '?').toUpperCase()); return L.filter(x => x === L[i]).length > 1 ? String(i + 1) : L[i]; };
 /** A person on the map: a little figure in the seat's colour (--w on the class c0, c1…) with their mark. */
 export const person = (seat, mark, cls = '') => `<g class="sc-man c${seat} ${cls}"><ellipse class="z" cy="0" rx="9" ry="3"/><path class="b" d="M-9.500 0Q-10-17-4-18.500h8Q10-17 9.500 0z"/><circle class="b" cy="-23" r="6"/><text y="-4">${mark}</text></g>`;
+/** An owner's train or barge on their line, with the owner's mark on a cream plate, so a line is never told by colour alone. col: the owner's colour. */
+const RIDE = {
+  train: ['M-17-8h12v5H4v-6h7v6h3l5 6v6h-36z', '<path class="b" d="M-19-12h16v5h-16zM3-14h9v5H3z"/><circle class="o" cx="-11" cy="10" r="4"/><circle class="o" cx="1" cy="10" r="4"/><circle class="o" cx="12" cy="10" r="4"/>'],
+  barge: ['M-24 0h48q-3 11-10 11h-28q-7 0-10-11z', '<path class="b" d="M10 0v-9h8v9zM-20 0v-5h9v5z"/>'],
+};
+export const engine = (kind, mark, x, y, col, s = 1) => `<g class="sc-ride" transform="translate(${f1(x)} ${f1(y)}) scale(${s})" style="--w:${col}" pointer-events="none" aria-hidden="true"><path class="u" d="${RIDE[kind][0]}" transform="translate(1.5 4)"/><path class="b" d="${RIDE[kind][0]}"/>${RIDE[kind][1]}<rect class="p" x="-9" y="-10" width="16" height="17" rx="3"/><text x="-1" y="3.5">${mark}</text></g>`;

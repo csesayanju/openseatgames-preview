@@ -1,7 +1,7 @@
 // The Railspan map: one layout for each look (same cities by number, same routes; only the places on the paper differ),
 // the scenery behind it, and the drawing itself. No borders are drawn on any map: only hills, rivers and the sea.
-import { ROUTES, CITY } from './engine.js?v=my9meud3';
-import { blob, keep } from '../scenery.js?v=my9meud3';
+import { ROUTES, CITY } from './engine.js?v=my9tk7qs';
+import { blob, keep } from '../scenery.js?v=my9tk7qs';
 
 /** pos: where each city stands; lab: where its name goes; art: small scenery as "kind x y"; sea and river: paths. */
 export const LAYOUT = {

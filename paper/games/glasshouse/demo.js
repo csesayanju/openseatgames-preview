@@ -1,9 +1,9 @@
 // Glasshouse's "Watch a round" (played by web/demo.js on the real board, through the real engine): gather, grow, take a cutting.
-import { setup, WIN, HAND_LIMIT } from './engine.js?v=my9meud3';
-import { DESI } from './desi.js?v=my9meud3';
-import { BANGLA } from './bangla.js?v=my9meud3';
-import { swapper } from '../reword.js?v=my9meud3';
-import { seeded, others } from '../demokit.js?v=my9meud3';
+import { setup, WIN, HAND_LIMIT } from './engine.js?v=my9tk7qs';
+import { DESI } from './desi.js?v=my9tk7qs';
+import { BANGLA } from './bangla.js?v=my9tk7qs';
+import { swapper } from '../reword.js?v=my9tk7qs';
+import { seeded, others } from '../demokit.js?v=my9tk7qs';
 
 const SAY = {
   '': {

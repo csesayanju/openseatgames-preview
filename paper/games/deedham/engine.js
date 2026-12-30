@@ -6,8 +6,8 @@
 // of a district let you build upward, floor by floor. A fixed number of rounds; whoever is worth the most then wins.
 // Nobody is ever out: a player who can't pay hands everything over and starts afresh on a loan.
 
-import { bundle, sizeOf, covers, badOffer, openOffer, toAnswer, traders, answer, deals } from '../trade.js?v=my9meud3';
-import { stillToPick, hidePicks } from '../together.js?v=my9meud3';
+import { bundle, sizeOf, covers, badOffer, openOffer, toAnswer, traders, answer, deals } from '../trade.js?v=my9tk7qs';
+import { stillToPick, hidePicks } from '../together.js?v=my9tk7qs';
 
 export const meta = {
   id: 'deedham',

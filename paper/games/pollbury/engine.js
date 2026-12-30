@@ -8,7 +8,7 @@
 //
 // Each player sees their own next question early, to think while others play. Held favour cards, the next questions,
 // the decks and the seed are never sent to anybody else (see view).
-import { QUESTIONS } from './questions.js?v=my9meud3';
+import { QUESTIONS } from './questions.js?v=my9tk7qs';
 
 export const meta = {
   id: 'pollbury',

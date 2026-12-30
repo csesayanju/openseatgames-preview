@@ -1,7 +1,7 @@
 /* Sootwater board styles, scoped to .iv. A map of the Vale on the left; turn, industries,
    markets, players and the gazette on the right. Stacks on phones. */
 .iv{
-  --bg:#EEE8DF; --pane:#F8F4EE; --panel:#FFFFFF; --ink:#26211C; --muted:#75685B; --line:#DDD2C3; --accent:#A8432A; --accent-ink:#FFFFFF;
+  --bg:#EEE8DF; --pane:#F8F4EE; --panel:#FFFFFF; --ink:#26211C; --muted:#65594E; --line:#DDD2C3; --accent:#A8432A; --accent-ink:#FFFFFF;
   --map:#EFE6D3; --map2:#E3D6BC; --route:#A6957A; --town:#FBF7EF; --town-line:#BFAE92; --coal:#2E2A28; --iron:#7C8A96; --gold:#B8860B; --danger:#C2412D;
   --display:"Fraunces", Georgia, "Times New Roman", serif;
   --body:"Instrument Sans", "Segoe UI", system-ui, sans-serif;
@@ -172,7 +172,7 @@
 
 /* Desi look: India's mill towns in indigo, khadi and rust, with the name in Devanagari. Same board. */
 .iv.desi{
-  --bg:#EEEAE0; --pane:#F9F6EF; --panel:#FFFFFF; --ink:#1C1E2A; --muted:#626476; --line:#DAD6CA; --accent:#2F3E7A; --accent-ink:#FFFFFF;
+  --bg:#EEEAE0; --pane:#F9F6EF; --panel:#FFFFFF; --ink:#1C1E2A; --muted:#545665; --line:#DAD6CA; --accent:#2F3E7A; --accent-ink:#FFFFFF;
   --map:#EFE7D2; --map2:#E2D5B6; --route:#9A8A6E; --town:#FBF8F0; --town-line:#B5A68A; --gold:#B8860B}
 .iv.desi .iv-pane{border-top:3px solid #A8432A}
 .iv.desi .iv-left::before{content:"कारख़ाना";font-family:"Tiro Devanagari Hindi",serif;font-size:34px;line-height:1.3;color:var(--accent);order:-3;
@@ -182,7 +182,7 @@
    laal paar sari, with the name in Bangla type over an alpana-style dotted rule. Same board. */
 .iv.bangla{
   --body:"Instrument Sans", "Hind Siliguri", "Segoe UI", system-ui, sans-serif; --display:"Fraunces", "Tiro Bangla", Georgia, serif;
-  --bg:#F6EEE2; --pane:#FFFAF2; --panel:#FFFFFF; --ink:#2A1610; --muted:#7A5C4A; --line:#E8D5BF; --accent:#B3261E; --accent-ink:#FFFFFF;
+  --bg:#F6EEE2; --pane:#FFFAF2; --panel:#FFFFFF; --ink:#2A1610; --muted:#694F40; --line:#E8D5BF; --accent:#B3261E; --accent-ink:#FFFFFF;
   --map:#EFE2C4; --map2:#E0CDA3; --route:#A68C68; --town:#FFF9EF; --town-line:#C4A57E; --coal:#2B211C; --iron:#6F7F8C; --gold:#B8860B; --danger:#C2412D}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .iv.bangla{
   --bg:#170F0C; --pane:#201612; --panel:#2A1D18; --ink:#F6E8DC; --muted:#BFA392; --line:#45302A; --accent:#F2705E; --accent-ink:#1F0705;
@@ -232,7 +232,7 @@
 @media (max-width:560px){
   .iv[data-ptab] .iv-mapwrap{padding:2px}
   .iv[data-ptab] .iv-acts{display:grid;grid-template-columns:1.25fr repeat(4,1fr);gap:5px}
-  .iv[data-ptab] .iv-acts>.iv-btn{grid-column:auto;width:auto;min-width:0;padding-inline:3px;font-size:13px;white-space:nowrap}
+  .iv[data-ptab] .iv-acts>.iv-btn{grid-column:auto;width:auto;min-width:0;padding-inline:3px;font-size:13px;line-height:1.15;gap:3px}
 }
 
 /* == paper theatre: ridge behind ridge at dusk, with smoking works behind the towns == */
@@ -251,3 +251,15 @@
 :root[data-theme="dark"] .iv{--sky:#4A2A2C; --sun:#C9502E; --t0:#4B3029; --t1:#402A25; --t2:#352320; --t3:#2B1D1B; --map:#2A1B18; --route:#D3A988; --town:#2B211C; --town-line:#7A5C48; --sc-frame:#150A0E; --sc-frame2:#36201F; --sc-roof:#7E3626; --sc-wall:#8A7056; --sc-wall2:#6C5542; --sc-stone:#7A4533; --sc-smoke:#A08E86; --sc-leaf:#5F5A35; --sc-leaf2:#48452B; --sc-water:#2C5662; --sc-shore:#6B563E; --sc-cast:#0A0403}
 :root[data-theme="dark"] .iv.desi{--sky:#3A3350; --t0:#3F3A4A; --t1:#35313F; --t2:#2B2833; --t3:#222029; --map:#211F28; --sc-frame:#0D1022; --sc-frame2:#252A45}
 :root[data-theme="dark"] .iv.bangla{--t0:#4A3B28; --t1:#3B3A28; --t2:#2F3325; --t3:#262B20; --map:#23271D; --sc-frame:#240A07; --sc-frame2:#45201A}
+
+/* == second pass: bolder canals and rails, works in the owner's card == */
+.iv-link{stroke-width:11} .iv-ties{stroke-width:5;stroke-dasharray:2.5 6} .iv-slot.built rect:first-of-type{stroke-width:2.2}
+
+/* == contrast: text 4.5:1, pieces 3:1, measured on the drawn board == */
+.iv-case{stroke:var(--sc-edge,#2A1608);stroke-width:14;stroke-linecap:round} .iv .iv-link.canal{stroke-opacity:1} .iv .iv-dem{fill:#6B1B08;paint-order:stroke;stroke:#FFF8E6;stroke-width:5px;stroke-linejoin:round} .iv .iv-slot.built .iv-lvl{fill:#1D1626;paint-order:stroke;stroke:#FFF8E6;stroke-width:3.5px} .iv .iv-map:not(.sm) .iv-lvl{font-size:11.5px} .iv .iv-map.sm .iv-slot.built.flip .iv-lvl{stroke:#FFF8E6;stroke-width:5px} .iv .iv-slots i.on.iron{background:color-mix(in srgb,var(--iron) 72%,#0C0A14);color:#fff}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .iv{--sc-edge:#FFF8E6}
+:root:not([data-theme="light"]) .iv .iv-slots i.on.iron{background:color-mix(in srgb,var(--iron) 50%,#0C0A14)}
+}
+:root[data-theme="dark"] .iv{--sc-edge:#FFF8E6}
+:root[data-theme="dark"] .iv .iv-slots i.on.iron{background:color-mix(in srgb,var(--iron) 50%,#0C0A14)}

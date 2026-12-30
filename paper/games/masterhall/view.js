@@ -1,20 +1,20 @@
 // Masterhall board for the Open Seat Games website. Draws the server's view and sends moves; the server decides
 // what is legal. A turn: pick one of your workers, then a workshop (and a commission, to take or deliver one).
 // After a job at the top skill, pick the hall your new master joins.
-import { panes } from '../panes.js?v=my9meud3';
+import { panes } from '../panes.js?v=my9tk7qs';
 import {
   SHOPS, SHOP_NAME, HALLS, HALL_NAME, GOODS, TOP, SEATS, SQUEEZE, HIRE_COST, UNFINISHED, COINS_PER, ORDER_LIMIT, MAX_WORKERS, MIN_WORKERS, START_WORKERS, NO_SEAT,
   STORES_MORE, SCHOOL_START, PURSE_COINS, MAKERS_FREE, PATRON_POINTS, BONUS_MAX, STORES_PER, SCHOOL_PER, PURSE_PER, MAKERS_PER, PATRONS_PER,
   ORDERS, ORDER_NAME, kindOf, order, placesAt, seatsIn, idle, yieldOf, hireCost, entry, missing, blocked, hasHall, bonusEach, total,
-} from './engine.js?v=my9meud3';
-import { PROLOGUE, SHOP_LORE, HALL_LORE, ORDER_LORE, WORKERS } from './lore.js?v=my9meud3';
-import { DESI } from './desi.js?v=my9meud3';
-import { BANGLA } from './bangla.js?v=my9meud3';
-import { swapper, wantsEnglish } from '../reword.js?v=my9meud3';
-import { keyboard } from '../keys.js?v=my9meud3';
-import { sceneDefs, traveller } from '../scenery.js?v=my9meud3';
-import { SHAPES, CRAFT, landSVG, workersSVG, spot, walk } from './map.js?v=my9meud3';
-import { mover, turnOf } from '../moves.js?v=my9meud3';
+} from './engine.js?v=my9tk7qs';
+import { PROLOGUE, SHOP_LORE, HALL_LORE, ORDER_LORE, WORKERS } from './lore.js?v=my9tk7qs';
+import { DESI } from './desi.js?v=my9tk7qs';
+import { BANGLA } from './bangla.js?v=my9tk7qs';
+import { swapper, wantsEnglish } from '../reword.js?v=my9tk7qs';
+import { keyboard } from '../keys.js?v=my9tk7qs';
+import { sceneDefs, traveller } from '../scenery.js?v=my9tk7qs';
+import { SHAPES, CRAFT, landSVG, workersSVG, spot, walk } from './map.js?v=my9tk7qs';
+import { mover, turnOf } from '../moves.js?v=my9tk7qs';
 
 const s1 = n => (n === 1 ? '' : 's');
 const pc = n => `${n} piece${s1(n)}`, cn = n => `${n} coin${s1(n)}`;
@@ -94,7 +94,7 @@ export const ICONS = `<svg style="position:absolute;width:0;height:0;overflow:hi
   <symbol id="mh-i-deliver" viewBox="0 0 24 24"><path d="M2 5h12v10H2z"/><path d="M15 8h4l3 4v3h-7z" opacity=".75"/><circle cx="6.5" cy="17.5" r="2.7"/><circle cx="17.5" cy="17.5" r="2.7"/></symbol>
   <symbol id="mh-i-market" viewBox="0 0 24 24"><path d="M3 3h18l1.5 6h-21z"/><path d="M4 10.5h16V13H4zM5 13h2v8H5zM17 13h2v8h-2z" opacity=".7"/><path d="M4 19h16v2H4z"/></symbol>
   <symbol id="mh-i-hire" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M1.5 21c0-5 3-8 7.5-8s7.5 3 7.5 8z"/><path d="M19 8v8M15 12h8" stroke="currentColor" stroke-width="2.2"/></symbol>
-  <symbol id="mh-i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.2" fill="none" style="stroke:var(--mh-cut,#fff)" stroke-width="1.5"/></symbol>
+  <symbol id="mh-i-coin" viewBox="0 0 24 24"><circle cx="12" cy="13.6" r="9.2" opacity=".5"/><circle cx="12" cy="11" r="9.2"/><circle cx="12" cy="11" r="6.4" fill="none" style="stroke:var(--mh-cut,#fff)" stroke-width="1.3" stroke-dasharray="1.6 1.2"/><path d="M12 7.2 13.3 9.8 16 11 13.3 12.2 12 14.8 10.7 12.2 8 11 10.7 9.800z" style="fill:var(--mh-cut,#fff)"/></symbol>
   <symbol id="mh-i-star" viewBox="0 0 24 24"><path d="m12 2 2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9l-6.1 3.5 1.5-6.8L2.2 9l6.9-.7z"/></symbol>
   <symbol id="mh-i-stores" viewBox="0 0 24 24"><path d="M12 2 2 8v14h20V8z" opacity=".45"/><path d="M6 11h12v3H6zM6 15.5h12v3H6zM6 20h12v2H6z"/></symbol>
   <symbol id="mh-i-school" viewBox="0 0 24 24"><path d="M12 3 1 8l11 5 11-5z"/><path d="M5 11.5V17c2 2.7 12 2.7 14 0v-5.5l-7 3.2z" opacity=".7"/><path d="M21 9v7h1.5V9z"/></symbol>
