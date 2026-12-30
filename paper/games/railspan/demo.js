@@ -1,7 +1,7 @@
 // Railspan's "Watch a round" (played by web/demo.js on the real board, through the real engine): choose tickets, collect, claim two routes, join a ticket.
-import { setup, TICKETS, ROUTES, LONGEST, LOW_TRAINS, routePoints } from './engine.js?v=my9tk7qs';
-import { skinOf } from './view.js?v=my9tk7qs';
-import { seeded, others } from '../demokit.js?v=my9tk7qs';
+import { setup, TICKETS, ROUTES, LONGEST, LOW_TRAINS, routePoints } from './engine.js?v=myagzagj';
+import { skinOf } from './view.js?v=myagzagj';
+import { seeded, others } from '../demokit.js?v=myagzagj';
 
 const SAY = {
   '': {

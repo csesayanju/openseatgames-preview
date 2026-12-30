@@ -1,19 +1,19 @@
 // Open Seat Games website: a table room: lobby, the game board, the shared results panel, reactions.
-import { play, isMuted } from './sfx.js?v=my9tk7qs';
-import { deviceId, track } from './stats.js?v=my9tk7qs';
-import { qrSVG } from './qr.js?v=my9tk7qs';
-import { siteLook, wordsFor, SWATCH } from './looks.js?v=my9tk7qs';
-import { startMusic, stopMusic, isMusicOn } from './music.js?v=my9tk7qs';
-import { warmGame, GAMES, LOOKS, REACT, blurbFor, timeFor, SIDES, sideChips, pageLook, W, showLook, picker, bnOn, lookName, WS_API, $, esc, langHTML, lsSet, PID, myName, canShare, toast, rememberTable, forgetTable, turnAlert, setConn, tourMod, soundCheck, setTourButton, levelChips, quickChip, lsGet, newPid, siteBase, tableLink, gameLink, challengeFor, rememberCrew, API, busyHTML, bare } from './core.js?v=my9tk7qs';
-import { busyAt, busyRecheck } from './busy.js?v=my9tk7qs';
-import { DEMOS } from './games/demos.js?v=my9tk7qs';
-import { still } from './games/motion.js?v=my9tk7qs';
-import { wantsEnglish } from './games/reword.js?v=my9tk7qs';
-import { phoneBoard } from './phone.js?v=my9tk7qs';
-import { tape, playBack, closeReplay } from './replay.js?v=my9tk7qs';
-import { nightWords, planChips, togglePlan, timeLine, scoreHTML, listHTML, gameNo, champLine, nextName, askTV } from './night.js?v=my9tk7qs';
-import { tvPanel } from './tv.js?v=my9tk7qs';
-import { reviewWords } from './reviewwords.js?v=my9tk7qs';
+import { play, isMuted } from './sfx.js?v=myagzagj';
+import { deviceId, track } from './stats.js?v=myagzagj';
+import { qrSVG } from './qr.js?v=myagzagj';
+import { siteLook, wordsFor, SWATCH } from './looks.js?v=myagzagj';
+import { startMusic, stopMusic, isMusicOn } from './music.js?v=myagzagj';
+import { warmGame, GAMES, LOOKS, REACT, blurbFor, timeFor, SIDES, sideChips, pageLook, W, showLook, picker, bnOn, lookName, WS_API, $, esc, langHTML, lsSet, PID, myName, canShare, toast, rememberTable, forgetTable, turnAlert, setConn, tourMod, soundCheck, setTourButton, levelChips, quickChip, lsGet, newPid, siteBase, tableLink, gameLink, challengeFor, rememberCrew, API, busyHTML, bare } from './core.js?v=myagzagj';
+import { busyAt, busyRecheck } from './busy.js?v=myagzagj';
+import { DEMOS } from './games/demos.js?v=myagzagj';
+import { still } from './games/motion.js?v=myagzagj';
+import { wantsEnglish } from './games/reword.js?v=myagzagj';
+import { phoneBoard } from './phone.js?v=myagzagj';
+import { tape, playBack, closeReplay } from './replay.js?v=myagzagj';
+import { nightWords, planChips, togglePlan, timeLine, scoreHTML, listHTML, gameNo, champLine, nextName, askTV } from './night.js?v=myagzagj';
+import { tvPanel } from './tv.js?v=myagzagj';
+import { reviewWords } from './reviewwords.js?v=myagzagj';
 
 /* ================= room ================= */
 const BAR_ICON = {
@@ -30,6 +30,7 @@ export function roomView(code, key = '', big = false) {
         <span class="pf-reacts" id="pf-reacts" role="group" aria-label="${W.react}" hidden>${REACT.map((e, i) => `<button type="button" data-react="${i}" aria-label="${W.reactNames[i]}">${e}</button>`).join('')}</span></span><button class="pf-btn" type="button" data-act="invite">${barLabel('invite')}</button><button class="pf-btn" type="button" data-act="home">${barLabel('home')}</button></div>
     <div id="pf-room"><p class="pf-note">${W.joining(esc(code))}</p></div><p class="pf-sr" id="pf-reactlive" aria-live="polite"></p><p class="pf-sr" id="pf-announce" role="status" aria-live="polite"></p>`;
   const roomEl = $('pf-room'), tv = big ? tvPanel(main, code) : null, tvPid = big ? newPid() : '';
+  let tvOpen = false; // the big screen's host controls are open
   let plan = null; // the host is changing tonight's games: the list so far
   document.title = W.docTable(code);
   let ws = null, alive = true, snap = null, retry = 0, retryTimer = null, pingTimer = null;
@@ -52,7 +53,7 @@ export function roomView(code, key = '', big = false) {
   function connect() {
     if (!alive) return;
     const name = myName() || 'Guest';
-    try { ws = big ? new WebSocket(`${WS_API}/api/rooms/${code}/ws?pid=${tvPid}&tv=1${key ? `&key=${key}` : ''}`) : new WebSocket(`${WS_API}/api/rooms/${code}/ws?pid=${PID}&name=${encodeURIComponent(name)}${deviceId() ? `&did=${deviceId()}` : ''}${key ? `&key=${key}` : ''}`); }
+    try { ws = big ? new WebSocket(`${WS_API}/api/rooms/${code}/ws?pid=${tvPid}&tv=1&by=${PID}${key ? `&key=${key}` : ''}`) : new WebSocket(`${WS_API}/api/rooms/${code}/ws?pid=${PID}&name=${encodeURIComponent(name)}${deviceId() ? `&did=${deviceId()}` : ''}${key ? `&key=${key}` : ''}`); }
     catch { scheduleRetry(); return; }
     let opened = false;
     ws.onopen = () => {
@@ -205,6 +206,7 @@ export function roomView(code, key = '', big = false) {
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeReveal(); } else if (e.key === 'Tab') { e.preventDefault(); $('pf-reveal').querySelector('button').focus(); }
   }
   function checkReveal() {
+    if (big && snap.room.status === 'over') { closeReveal(); return; } // the results show every round, and the host's buttons must not be covered
     const r = gameView && gameView.reveal ? gameView.reveal() : null, id = r ? r.id : -1, before = revealed;
     if (!r && snap.ranking) return; // a board that leaves its last round to the results
     revealed = id;
@@ -357,11 +359,26 @@ export function roomView(code, key = '', big = false) {
     if (!big && m.room.tv && !quiet) { quiet = true; stopMusic(); } // the big screen plays the music for the room
     renderTurn();
     renderResults(); // after the board has this state: it supplies the score details
-    if (tv) { tv.update(m, tvNews()); setTimeout(() => { if (alive && mode === 'game' && snap === m) tv.update(m, tvNews()); }, 120); }
+    if (tv) { tellTV(); setTimeout(() => { if (alive && mode === 'game' && snap === m) tellTV(); }, 120); }
     sounds(m);
     turnMoment();
   }
   let quiet = false;
+  const tellTV = () => tv.update(snap, tvNews(), tvTools(snap.room));
+  /** The big screen's own buttons while it runs the table: what comes next after a game, and the settings during one. */
+  function tvTools(r) {
+    if (!r.isHost) return '';
+    const L = nightWords(), g = GAMES[r.game], v = r.night;
+    if (r.status === 'over') {
+      const more = v && v.plan.length;
+      return `<div class="tv-host">${more ? `<button class="pf-btn primary" type="button" data-act="nextgame">${langHTML(L.next(nextName(v, r.skin)))}</button>` : ''}<button class="pf-btn${more ? '' : ' primary'}" type="button" data-act="rematch">${v ? L.again : W.rematch}</button>
+        ${v ? `<button class="pf-btn" type="button" data-act="${plan ? 'plandone' : 'planedit'}">${plan ? L.done : more ? L.edit : L.add}</button>` : `<button class="pf-btn" type="button" data-act="another" aria-expanded="${pickOpen}">${W.another}</button>`}${closeAsk(r)}</div>`;
+    }
+    return `<div class="tv-host"><button class="pf-btn" type="button" data-act="tvtools" aria-expanded="${tvOpen}">${L.tools}</button>${tvOpen ? `${timerChips(r)}
+      ${g && g.meta.bots && r.seats.some(x => x.bot) ? levelRow(r) : ''}${closeAsk(r)}` : ''}</div>`;
+  }
+  /** The host, on a phone, while a big screen shows the table: let it run the game. */
+  const giveTV = r => (r.isHost && r.tv && !r.tvHost && !r.weekly ? `<div class="pf-givetv"><span>📺 ${esc(nightWords().seen)}</span><button class="pf-btn" type="button" data-act="tvgive">${nightWords().give}</button></div>` : '');
   /** The newest lines of the board's own log, for the big screen. */
   const tvNews = () => { const ol = logEl(); return ol ? [...ol.children].slice(0, 4).map(worded) : []; };
   /* The turn moment: when your turn begins, a board that offers turn() -> { id, text, el } gets a short banner in its own
@@ -483,7 +500,7 @@ export function roomView(code, key = '', big = false) {
    *  Nothing until that file has loaded, in games without points, or when the rows wouldn't add up. */
   let sheets = null;
   function scoreTable(r, rk, name) {
-    if (!sheets) { if (sheets === null) { sheets = false; import('./scores.js?v=my9tk7qs').then(m => { sheets = m; if (alive && mode === 'game') renderResults(); }).catch(() => { sheets = null; }); } return ''; }
+    if (!sheets) { if (sheets === null) { sheets = false; import('./scores.js?v=myagzagj').then(m => { sheets = m; if (alive && mode === 'game') renderResults(); }).catch(() => { sheets = null; }); } return ''; }
     const s = snap.view && sheets.scoreSheet(r.game, snap.view, GAMES[r.game].engine, rk); if (!s) return '';
     const team = isTeam(rk), cols = team ? [0] : rk.map(x => x.seat), num = x => (x < 0 ? '−' + -x : String(x));
     const row = (label, cells, best) => `<tr><th scope="row">${esc(label)}</th>${cols.map(i => `<td${best && cells[i] === best ? ' class="best"' : cells[i] ? '' : ' class="nil"'}>${num(cells[i])}</td>`).join('')}</tr>`;
@@ -503,7 +520,7 @@ export function roomView(code, key = '', big = false) {
   function gotRecord(m) {
     if (!snap || snap.room.status !== 'over' || m.game !== snap.room.game) return;
     record = { game: m.game, rec: { first: m.first, moves: m.moves } };
-    import('./review.js?v=my9tk7qs').then(x => {
+    import('./review.js?v=myagzagj').then(x => {
       if (!alive || !record || !record.rec || !snap || !snap.room.seats.length) return;
       const r = snap.room;
       try { stats = x.quickStats(GAMES[r.game].engine, record.rec, { look: rvLook(), names: r.seats.map(s => s.name), you: r.you, word: gameView && gameView.word }); } catch { record = false; }
@@ -523,7 +540,7 @@ export function roomView(code, key = '', big = false) {
     const r = snap.room, id = r.game, key = `review-${id}`; let past = []; try { past = JSON.parse(lsGet(key) || '[]'); } catch { /* start again */ }
     const mine = asked; // each game counts once in "your last reviews"
     track('review', id);
-    import('./review.js?v=my9tk7qs').then(x => x.openReview({ id, skin: r.skin || '', english: wantsEnglish(), name: bare(lookName(id, r.skin) || GAMES[id].meta.name), seats: r.seats.map(s => ({ name: s.name, bot: !!s.bot })), you: r.you, rec: record.rec, link: gameLink(id, 'review'), toast,
+    import('./review.js?v=myagzagj').then(x => x.openReview({ id, skin: r.skin || '', english: wantsEnglish(), name: bare(lookName(id, r.skin) || GAMES[id].meta.name), seats: r.seats.map(s => ({ name: s.name, bot: !!s.bot })), you: r.you, rec: record.rec, link: gameLink(id, 'review'), toast,
       past: past.filter(p => p.at !== mine || p.code !== code).map(p => p.acc),
       onScore: acc => { lsSet(key, JSON.stringify([...past.filter(p => p.at !== mine || p.code !== code), { acc, at: mine, code }].slice(-10))); } })).catch(() => toast(W.loadFail));
   }
@@ -585,7 +602,7 @@ export function roomView(code, key = '', big = false) {
     return `<div class="pf-planedit"><p class="pf-note">${L.tap}</p>${planChips(plan, n)}<p class="pf-nighttime">${timeLine(plan, n)}</p><button class="pf-btn primary" type="button" data-act="plandone">${L.done}</button></div>`;
   }
   /** Draw the results or the waiting room again (something of tonight's changed on this device only). */
-  function redraw() { const s = main.querySelector('.pf-planchips'), at = s && s.scrollTop; if (mode === 'game') renderResults(); else if (mode === 'lobby') renderLobby(); const n = main.querySelector('.pf-planchips'); if (n && at) n.scrollTop = at; }
+  function redraw() { const s = main.querySelector('.pf-planchips'), at = s && s.scrollTop; if (mode === 'game') renderResults(); else if (mode === 'lobby') renderLobby(); if (tv && mode === 'game') tellTV(); const n = main.querySelector('.pf-planchips'); if (n && at) n.scrollTop = at; }
   /** What a shared result says: a challenge text and the game page's link that carries it (src: where it was sent). */
   function resultShare(src) {
     const r = snap.room, rk = snap.ranking; if (!rk || !rk.length) return null;
@@ -598,10 +615,12 @@ export function roomView(code, key = '', big = false) {
     const url = gameLink(r.game, src) + (roles ? '' : `&beat=${p}`); // the game's own page: its picture, and a Play button
     return { text, url };
   }
+  /** The send button: opens WhatsApp with the message written. Its mark says where it goes, its words what it does. */
+  const sendBtn = (text, label, tag) => `<a class="pf-btn pf-wa" ${tag}="wa" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener" aria-label="${esc(label)}: ${W.whatsapp}" title="${W.whatsapp}"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path class="b" d="M12 3a9 9 0 0 0-7.700 13.600L3 21l4.500-1.200A9 9 0 1 0 12 3z"/><path class="h" d="M9.200 7.800c-1.900 1-1.300 3.600.9 5.900s4.900 3 6 1.100l-2-1.500-1.200.8c-1-.5-1.800-1.300-2.300-2.300l.8-1.200z"/></svg></i><span>${label}</span></a>`;
   /** WhatsApp works everywhere, also where the system share menu is missing (computers, in-app browsers). */
   function waResult() {
     const s = resultShare('wa'); if (!s) return '';
-    return `<a class="pf-btn pf-wa" data-resshare="wa" href="https://wa.me/?text=${encodeURIComponent(`${s.text} ${s.url}`)}" target="_blank" rel="noopener">${W.whatsapp}</a>`;
+    return sendBtn(`${s.text} ${s.url}`, W.sendDare, 'data-resshare');
   }
   function shareResult() {
     const s = resultShare('result'); if (!s) return;
@@ -695,7 +714,7 @@ export function roomView(code, key = '', big = false) {
     // the coach needs the suggested moves: they are on, or you are the host with only bots to play against
     const canTeach = r.you >= 0 && r.status === 'playing' && !r.weekly && (r.hints || (r.isHost && alone()));
     closeReveal(); hold('tour', true);
-    import('./coach.js?v=my9tk7qs').then(c => {
+    import('./coach.js?v=myagzagj').then(c => {
       if (!alive || mode !== 'game') return;
       c.shortGuide({ id, look: guideLook(), name: guideName(), teach: canTeach && !coach && !learning, done: key => {
         lsSet(`howto-${id}`, '1');
@@ -712,7 +731,7 @@ export function roomView(code, key = '', big = false) {
     const r = snap.room, id = r.game, look = guideLook(), name = guideName();
     sessionStorage.setItem('osg-learn', code);
     if (r.isHost && alone()) { if (!r.hints) send({ t: 'hints', on: true }); if (r.level !== 'easy') send({ t: 'level', level: 'easy' }); }
-    Promise.all([import('./coach.js?v=my9tk7qs'), import(`./games/${id}/howto.js?v=my9tk7qs`)]).then(([c, h]) => {
+    Promise.all([import('./coach.js?v=myagzagj'), import(`./games/${id}/howto.js?v=myagzagj`)]).then(([c, h]) => {
       if (!alive || mode !== 'game' || snap.room.game !== id) return;
       coach = c.makeCoach({ id, code, look, name, slides: look && h.skinned ? h.skinned(look) : h.slides }); renderHints(); seeCoach();
     }).catch(() => {}); // the suggested moves are still there
@@ -730,7 +749,7 @@ export function roomView(code, key = '', big = false) {
     const id = snap.room.game, skin = snap.room.skin || '';
     if (!DEMOS[id]) return rulesTour();
     closeReveal(); hold('tour', true);
-    import('./demo.js?v=my9tk7qs').then(d => d.playDemo({ id, skin, english: wantsEnglish(), name: guideName(),
+    import('./demo.js?v=myagzagj').then(d => d.playDemo({ id, skin, english: wantsEnglish(), name: guideName(),
       onClose: () => { lsSet(`howto-${id}`, '1'); hold('tour', false); }, onRules: rulesTour })).catch(rulesTour);
     return true;
   }
@@ -739,7 +758,7 @@ export function roomView(code, key = '', big = false) {
     if (mode !== 'game' || !snap) return false;
     const id = snap.room.game, skin = snap.room.skin || '', name = lookName(id, skin) || (GAMES[id] && GAMES[id].meta.name) || id;
     closeReveal(); hold('tour', true);
-    Promise.all([tourMod(), import(`./games/${id}/howto.js?v=my9tk7qs`)])
+    Promise.all([tourMod(), import(`./games/${id}/howto.js?v=myagzagj`)])
       .then(([t, g]) => t.startTour({ steps: (skin && g.skinned ? g.skinned(skin) : g.slides).map(sl => ({ ...sl, html: true, pad: 6 })), key: `osg-howto-${id}`, onClose: () => hold('tour', false),
         artClass: { glasshouse: 'gh', tidemark: 'tm', fogbound: 'fb', emberdeep: 'ed', kitefall: 'kf', ironvale: 'iv', steamreach: 'sr', nightfeast: 'nf', loomhall: 'lh', footlight: 'fl', dawnchalk: 'dc', floodward: 'fw', glimpse: 'gl', hopnight: 'hn',
   shoalhold: 'sh',
@@ -761,7 +780,7 @@ export function roomView(code, key = '', big = false) {
     clearTimeout(tasteTimer); startMusic(theme);
     tasteTimer = setTimeout(() => { if (mode === 'lobby') stopMusic(); }, 3000);
   }
-  function teardownGame() { coach = null; closeReplay(); past.clear(); if (phone) phone.destroy(); phone = null; const gd = $('pf-guide'); if (gd) gd.remove(); closeReveal(); if (document.querySelector('.pf-review')) import('./review.js?v=my9tk7qs').then(x => x.closeReview()).catch(() => {}); record = stats = null; asked = ''; hold('tour', false); main.classList.remove('pf-ingame'); stopMusic(); gameMod = null; lastSeq = null; setTourButton(false); tourMod().then(t => t.closeTour()).catch(() => {}); if (document.querySelector('.pf-demo')) import('./demo.js?v=my9tk7qs').then(d => d.closeDemo()); toldTurns.clear(); moment = null; if (gameView) { gameView.destroy(); gameView = null; } gameEl = null; }
+  function teardownGame() { coach = null; closeReplay(); past.clear(); if (phone) phone.destroy(); phone = null; const gd = $('pf-guide'); if (gd) gd.remove(); closeReveal(); if (document.querySelector('.pf-review')) import('./review.js?v=myagzagj').then(x => x.closeReview()).catch(() => {}); record = stats = null; asked = ''; hold('tour', false); main.classList.remove('pf-ingame'); stopMusic(); gameMod = null; lastSeq = null; setTourButton(false); tourMod().then(t => t.closeTour()).catch(() => {}); if (document.querySelector('.pf-demo')) import('./demo.js?v=myagzagj').then(d => d.closeDemo()); toldTurns.clear(); moment = null; if (gameView) { gameView.destroy(); gameView = null; } gameEl = null; }
 
   function skinPicker(r, g) {
     const ks = g ? (g.meta.skins || []).filter(k => LOOKS[k] && LOOKS[k].games[r.game]) : [];
@@ -773,16 +792,14 @@ export function roomView(code, key = '', big = false) {
 
   /** WhatsApp and a QR code of the table link, so friends can join from a message or from across the room. */
   function inviteTools(r) {
-    if (r.night) {
-      const text = nightWords().invite(myName() || W.someone, code) + ' ' + nightLink(r, 'wa');
-      return `<div class="pf-invite"><a class="pf-btn pf-wa" data-sent="wa" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">${W.whatsapp}</a>
-      <figure class="pf-qrbox">${qrSVG(nightLink(r, 'qr'), W.scan)}<figcaption>${W.scan}</figcaption></figure></div>`;
-    }
-    const g = GAMES[r.game], link = tableLink(r.game, linkCode(r), 'wa');
-    const game = (lookName(r.game, r.skin) || (g ? g.meta.name : r.game)).replace(/ \(.*\)$/, '');
-    const text = W.inviteFrom(myName() || W.someone, game, code) + ' ' + link;
-    return `<div class="pf-invite"><a class="pf-btn pf-wa" data-sent="wa" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">${W.whatsapp}</a>
-      <figure class="pf-qrbox">${qrSVG(tableLink(r.game, linkCode(r), 'qr'), W.scan)}<figcaption>${W.scan}</figcaption></figure></div>`;
+    return `<div class="pf-invite">${sendBtn(inviteText(r, 'wa'), W.sendLink, 'data-sent')}
+      <figure class="pf-qrbox">${qrSVG(r.night ? nightLink(r, 'qr') : tableLink(r.game, linkCode(r), 'qr'), W.scan)}<figcaption>${W.scan}</figcaption></figure></div>`;
+  }
+  /** The invitation with its link. */
+  function inviteText(r, src) {
+    if (r.night) return nightWords().invite(myName() || W.someone, code) + ' ' + nightLink(r, src);
+    const g = GAMES[r.game], game = (lookName(r.game, r.skin) || (g ? g.meta.name : r.game)).replace(/ \(.*\)$/, '');
+    return W.inviteFrom(myName() || W.someone, game, code) + ' ' + tableLink(r.game, linkCode(r), src);
   }
   /** An evening is several games, so its link is the site's own page, not one game's. */
   const nightLink = (r, src) => `${siteBase()}?s=${src}#${linkCode(r)}`;
@@ -794,8 +811,13 @@ export function roomView(code, key = '', big = false) {
       ${r.isHost ? (plan ? planEditor(r) : `<div class="pf-row"><button class="pf-btn" type="button" data-act="planedit">${v.plan.length ? L.edit : L.add}</button>${v.plan.length ? `<button class="pf-linkbtn" type="button" data-act="nextgame">${langHTML(L.skip(nextName(v, r.skin)))}</button>` : ''}${v.done.length ? '' : `<button class="pf-linkbtn" type="button" data-act="nightoff">${L.stop}</button>`}</div>`) : ''}
       ${v.rows.length ? scoreHTML(v, r.you, r.skin) : `<p class="pf-note">${L.rule}</p>`}</section>`;
   }
+  const tvLink = () => `<button class="pf-linkbtn pf-tvlink" type="button" data-act="bigscreen">📺 ${nightWords().tv}</button>`;
+  const timerChips = r => `<div class="pf-botchips pf-timers" role="group" aria-label="${W.timerQ}"><span class="pf-note" style="width:100%;max-width:none">${W.timerQ}</span>${[0, 30, 60, 120].map(t => `<button type="button" class="pf-chip" data-tmr="${t}" aria-pressed="${t === (r.timer || 0)}">${t ? W.tSec(t) : W.tOff}</button>`).join('')}</div>`;
+  const levelRow = r => `<div class="pf-botchips pf-levels" role="group" aria-label="${W.levelQ}">${levelChips(r.level || 'medium', 'data-blvl')}</div>`;
+  const closeAsk = r => (confirmClose ? `<div class="pf-confirm"><span>${W.closeAsk(esc(r.code))}</span>
+      <div class="pf-row"><button class="pf-btn danger" type="button" data-act="closeyes">${W.closeYes}</button><button class="pf-btn" type="button" data-act="closeno">${W.keepOpen}</button></div></div>`
+    : `<button class="pf-linkbtn pf-quietdanger" type="button" data-act="close">${W.closeTable}</button>`);
   function renderLobby() {
-    if (tv) { tv.lobby(roomEl, snap); return; }
     // keep what a guest is typing (and where) when someone joins and the lobby redraws
     const act = document.activeElement, keep = act && roomEl.contains(act) && act.id ? { id: act.id, sel: act.selectionStart, end: act.selectionEnd } : null;
     const typed = $('pf-name2') ? $('pf-name2').value : null;
@@ -810,37 +832,44 @@ export function roomView(code, key = '', big = false) {
           ${g && g.meta.bots ? `<button class="pf-btn" type="button" data-act="addbot" ${n < r.max ? '' : 'disabled'}>${W.addBot}</button>
           ${r.max - n > 1 ? `<button class="pf-btn" type="button" data-act="fillbots">${W.fillBots}</button>` : ''}` : ''}</div>
         <p class="pf-note">${n < r.min ? W.needMore(r.min, g && g.meta.bots) : W.nSeated(n)}</p>`;
-      actions = `${g && g.meta.bots && r.seats.some(x => x.bot) ? `<div class="pf-botchips pf-levels" role="group" aria-label="${W.levelQ}">${levelChips(r.level || 'medium', 'data-blvl')}</div>` : ''}
+      actions = `${g && g.meta.bots && r.seats.some(x => x.bot) ? levelRow(r) : ''}
         ${quickChip(r.game, r.quick, 'data-shortgame')}
-        <div class="pf-botchips pf-timers" role="group" aria-label="${W.timerQ}"><span class="pf-note" style="width:100%;max-width:none">${W.timerQ}</span>${[0, 30, 60, 120].map(t => `<button type="button" class="pf-chip" data-tmr="${t}" aria-pressed="${t === (r.timer || 0)}">${t ? W.tSec(t) : W.tOff}</button>`).join('')}</div>
+        ${timerChips(r)}
         <details class="pf-settings" id="pf-settings" ${settingsOpen ? 'open' : ''}><summary>${W.settings}</summary>
           ${skinPicker(r, g)}
           ${r.weekly || r.night ? '' : `<button class="pf-btn" type="button" data-act="nighton">${nightWords().make}</button>`}
           ${r.weekly ? '' : `<label class="pf-check"><input type="checkbox" id="pf-private" ${r.private ? 'checked' : ''}> ${W.privateOpt}</label>`}
           <label class="pf-check"><input type="checkbox" id="pf-listed" ${r.listed ? 'checked' : ''} ${r.private ? 'disabled' : ''}> ${W.listed}</label>
           <label class="pf-check"><input type="checkbox" id="pf-hintsopt" ${r.hints ? 'checked' : ''}> ${W.hintsOpt}</label>
-          ${confirmClose ? `<div class="pf-confirm"><span>${W.closeAsk(esc(r.code))}</span>
-              <div class="pf-row"><button class="pf-btn danger" type="button" data-act="closeyes">${W.closeYes}</button><button class="pf-btn" type="button" data-act="closeno">${W.keepOpen}</button></div></div>`
-            : `<button class="pf-linkbtn pf-quietdanger" type="button" data-act="close">${W.closeTable}</button>`}</details>`;
+          ${closeAsk(r)}</details>`;
     } else if (seated) {
-      actions = `<p style="margin:0;font-weight:600">${W.seatedWait}</p><p class="pf-note">${r.quick ? `⚡ ${W.quickTag}: ${esc(W.quickWhat[r.game] || '')} ` : ''}${r.timer ? `${W.timerIs(W.tSec(r.timer))} ` : ''}${r.seats.some(x => x.bot) ? `${W.levelIs(W.lv[r.level || 'medium'])} ` : ''}${W.hintsAre(r.hints)}${lookName(r.game, r.skin) ? ` ${W.lookIs(LOOKS[r.skin].label, lookName(r.game, r.skin))}` : ''}</p><div class="pf-row"><button class="pf-btn" type="button" data-act="leave">${W.leave}</button></div>`;
+      actions = `<p style="margin:0;font-weight:600">${r.tvHost ? esc(nightWords().runs) : W.seatedWait}</p><p class="pf-note">${r.quick ? `⚡ ${W.quickTag}: ${esc(W.quickWhat[r.game] || '')} ` : ''}${r.timer ? `${W.timerIs(W.tSec(r.timer))} ` : ''}${r.seats.some(x => x.bot) ? `${W.levelIs(W.lv[r.level || 'medium'])} ` : ''}${W.hintsAre(r.hints)}${lookName(r.game, r.skin) ? ` ${W.lookIs(LOOKS[r.skin].label, lookName(r.game, r.skin))}` : ''}</p><div class="pf-row"><button class="pf-btn" type="button" data-act="leave">${W.leave}</button></div>`;
     } else {
       actions = `<div class="pf-field"><label for="pf-name2">${W.yourName}</label><input class="pf-input" id="pf-name2" maxlength="20" placeholder="${W.namePh}" value="${esc(myName())}"></div>
         <div class="pf-row"><button class="pf-btn primary" type="button" data-act="sit" ${n < r.max ? '' : 'disabled'}>${W.sit}</button></div>
         ${n >= r.max ? `<p class="pf-note">${W.full}</p>` : ''}`;
     }
+    if (tv) { // the big screen: who is here and how to join; its host's buttons when it runs the table
+      const on = act && roomEl.contains(act) && act.closest('[data-act]');
+      tv.lobby(roomEl, snap, r.isHost ? { go, tools: tvOpen ? actions : '', send: sendBtn(inviteText(r, 'wa'), W.sendLink, 'data-sent') } : null);
+      const b = on && main.querySelector(`[data-act="${on.dataset.act}"]:not([disabled])`) || (r.isHost && !tvOpen && main.querySelector('[data-act="start"]:not([disabled])')); if (b) b.focus({ preventScroll: true });
+      wireOptions(); return;
+    }
     const about = g ? esc(lookName(r.game, r.skin).replace(/ \(.*\)$/, '') || g.meta.name) + ': ' + esc(blurbFor(r.game)) : '';
     // a friend who has just opened the link: the game, their name, the seat; everything else after that
     const guest = !seated && !r.isHost;
     roomEl.innerHTML = `<div class="pf-cols">
-      ${guest ? `<section class="pf-card pf-ticket pf-guest"><h2 class="pf-h2">${W.tableCode} <b>${esc(r.code)}</b></h2>${actions}<p class="pf-note">${about}</p>${inviteTools(r)}<button class="pf-linkbtn pf-tvlink" type="button" data-act="bigscreen">📺 ${nightWords().tv}</button></section>` : `<section class="pf-card pf-ticket"><h2 class="pf-h2">${W.tableCode}</h2><div class="pf-bigcode" role="img" aria-label="${esc(r.code)}">${[...r.code].map(c => `<i>${esc(c)}</i>`).join('')}</div>${r.private ? `<p class="pf-note">🔒 ${W.privateNote}</p>` : ""}${inviteTools(r)}<button class="pf-linkbtn pf-tvlink" type="button" data-act="bigscreen">📺 ${nightWords().tv}</button>
+      ${guest ? `<section class="pf-card pf-ticket pf-guest"><h2 class="pf-h2">${W.tableCode} <b>${esc(r.code)}</b></h2>${actions}<p class="pf-note">${about}</p>${inviteTools(r)}${r.tv ? '' : tvLink()}</section>` : `<section class="pf-card pf-ticket">${seated && r.tvHost ? `<p class="pf-starts" role="status">📺 ${esc(nightWords().starts)}</p>` : ''}<h2 class="pf-h2">${W.tableCode}</h2><div class="pf-bigcode" role="img" aria-label="${esc(r.code)}">${[...r.code].map(c => `<i>${esc(c)}</i>`).join('')}</div>${r.private ? `<p class="pf-note">🔒 ${W.privateNote}</p>` : ""}${inviteTools(r)}${r.tv ? '' : tvLink()}
         <p class="pf-note">${W.friends}</p></section>`}
-      <section class="pf-card pf-tablecard"><h2 class="pf-h2">${W.playersN(n, r.max)}</h2><div class="pf-seats">${seats}</div>${go}
+      <section class="pf-card pf-tablecard"><h2 class="pf-h2">${W.playersN(n, r.max)}</h2><div class="pf-seats">${seats}</div>${go}${giveTV(r)}
         ${seated && SIDES[r.game] ? `<div class="pf-botchips pf-sides" role="group" aria-label="${W.sideQ}">${sideChips(r.game, r.seats[r.you].side || '', 'data-myside')}</div>` : ''}
         <p class="pf-note">${esc(W.timeWith(timeFor(r.game, Math.max(n, r.min), r.quick), Math.max(n, r.min)))}</p>
         ${r.spectators ? `<p class="pf-note">${W.nWatching(r.spectators)}</p>` : ''}${guest ? soundCheck() : ''}</section>${guest ? '' : `<section class="pf-card pf-tableopts"><p class="pf-note">${about}</p>${actions}${soundCheck()}</section>`}${nightCard(r)}</div>`;
     if (typed !== null && $('pf-name2')) $('pf-name2').value = typed;
     if (keep && $(keep.id)) { const e = $(keep.id); e.focus({ preventScroll: true }); try { if (keep.sel !== null && keep.sel !== undefined) e.setSelectionRange(keep.sel, keep.end); } catch { /* not a text box */ } }
+    wireOptions();
+  }
+  function wireOptions() {
     const prv = $('pf-private'); if (prv) prv.addEventListener('change', () => send({ t: 'private', on: prv.checked }));
     const lst = $('pf-listed'); if (lst) lst.addEventListener('change', () => send({ t: 'listed', on: lst.checked }));
     const hn = $('pf-hintsopt'); if (hn) hn.addEventListener('change', () => send({ t: 'hints', on: hn.checked }));
@@ -864,6 +893,8 @@ export function roomView(code, key = '', big = false) {
     if (a === 'nighton') { plan = []; send({ t: 'night', plan: [] }); return; }
     if (a === 'nightoff') { plan = null; send({ t: 'night', on: false }); return; }
     if (a === 'bigscreen') { askTV(linkCode(snap.room), c => { window.open(`${siteBase()}#${c}~TV`, '_blank'); return true; }); return; } // a window of its own: this one keeps your seat
+    if (a === 'tvtools') { tvOpen = !tvOpen; if (!tvOpen) confirmClose = false; redraw(); return; }
+    if (a === 'tvgive') { send({ t: 'tvhost' }); return; }
     if (a === 'home') { location.hash = ''; return; }
     if (a === 'trycode') { tryCode(); return; }
     if (a === 'newtable') { location.hash = ''; setTimeout(() => { const h = $('pf-games-h'); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50); return; }
@@ -901,12 +932,12 @@ export function roomView(code, key = '', big = false) {
     if (a === 'undo') { t.disabled = true; closeConfirm(false); send({ t: 'undo' }); setTimeout(() => { t.disabled = false; }, 3000); return; }
     if (a === 'report') { askReport(t); return; }
     if (a === 'rematch') { send({ t: 'rematch' }); return; }
-    if (a === 'another') { pickOpen = !pickOpen; renderResults(); return; }
+    if (a === 'another') { pickOpen = !pickOpen; redraw(); return; }
     if (a === 'shareres') { shareResult(); return; }
     if (t.dataset.switch) { pickOpen = false; send({ t: 'switch', game: t.dataset.switch }); return; }
     if (a === 'start') { send({ t: 'start' }); return; }
-    if (a === 'close') { confirmClose = true; renderLobby(); return; }
-    if (a === 'closeno') { confirmClose = false; renderLobby(); return; }
+    if (a === 'close') { confirmClose = true; redraw(); return; }
+    if (a === 'closeno') { confirmClose = false; redraw(); return; }
     if (a === 'closeyes') { send({ t: 'close' }); return; }
     if (t.dataset.skin !== undefined) { send({ t: 'skin', skin: t.dataset.skin }); tasteMusic(t.dataset.skin ? t.dataset.skin : snap.room.game); return; }
     if (t.dataset.kick !== undefined) { send({ t: 'kick', i: +t.dataset.kick }); }

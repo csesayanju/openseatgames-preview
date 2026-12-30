@@ -1,18 +1,19 @@
 // Footlight board for the Open Seat Games website. Draws the server's view and sends moves;
 // the server decides what is legal.
-import { panes } from '../panes.js?v=my9tk7qs';
+import { faceArt } from './faces.js?v=myagzagj';
+import { panes } from '../panes.js?v=myagzagj';
 import {
   TALENTS, TN, CARDS, SHOWS, TOWNS, NTOWNS, HAND, FAME_GOAL, QUICK_GOAL, MOVE_COST, COMPETE, MIN_DECK, FREE_CARD_MAX, REWARD_COIN, FADE,
   kindOf, card, talents, meets, moveCost, stageFee, needText, cardText, cardsOwned, ringDist,
-} from './engine.js?v=my9tk7qs';
-import { CARD_LORE, TOWN_LORE, PLAY_LORE } from './lore.js?v=my9tk7qs';
-import { BANGLA } from './bangla.js?v=my9tk7qs';
-import { DESI } from './desi.js?v=my9tk7qs';
-import { reword, swapper, wantsEnglish } from '../reword.js?v=my9tk7qs';
-import { keyboard } from '../keys.js?v=my9tk7qs';
-import { SCENE_DEFS, traveller, markOf } from '../scenery.js?v=my9tk7qs';
-import { SHAPES, drive, landSVG, wagonSVG } from './map.js?v=my9tk7qs';
-import { mover, turnOf } from '../moves.js?v=my9tk7qs';
+} from './engine.js?v=myagzagj';
+import { CARD_LORE, TOWN_LORE, PLAY_LORE } from './lore.js?v=myagzagj';
+import { BANGLA } from './bangla.js?v=myagzagj';
+import { DESI } from './desi.js?v=myagzagj';
+import { reword, swapper, wantsEnglish } from '../reword.js?v=myagzagj';
+import { keyboard } from '../keys.js?v=myagzagj';
+import { SCENE_DEFS, traveller, markOf } from '../scenery.js?v=myagzagj';
+import { SHAPES, drive, landSVG, wagonSVG } from './map.js?v=myagzagj';
+import { mover, turnOf } from '../moves.js?v=myagzagj';
 const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -97,7 +98,7 @@ export function mount(el, ctx) {
     const k = kindOf(id), c = CARDS[k];
     const tal = TALENTS.filter(t => c[t]).map(t => chip(t, c[t])).join('') + (c.coin ? `<span class="fl-chip t-coin" title="${plural(c.coin, 'coin')}">${ico('coin')}${c.coin}</span>` : '');
     const label = where === 'hand' ? `${c.name}: ${cardText(k)}. Tap to play` : where === 'market' ? `${c.name}, costs ${c.cost}: ${cardText(k)}` : `${c.name}: ${cardText(k)}`;
-    return `<button type="button" class="fl-card c-${tone(c)}" data-card="${esc(id)}" data-where="${where}" ${extra} aria-label="${esc(label)}">
+    return `<button type="button" class="fl-card c-${tone(c)}" data-card="${esc(id)}" data-where="${where}" ${extra} aria-label="${esc(label)}">${faceArt(k, ctx.skin || '', where === 'market' ? 'xMinYMax meet' : undefined)}
       <span class="fl-cname">${esc(c.name)}</span>${where === 'market' ? `<span class="fl-cost">${coin(c.cost)}</span>` : ''}
       <span class="fl-ctal">${tal}</span>${abil(c).map(a => `<span class="fl-cab">${a}</span>`).join('')}</button>`;
   }
@@ -223,11 +224,17 @@ export function mount(el, ctx) {
     let btn = '';
     if (where === 'market' && canAct()) btn = `<button type="button" class="fl-btn primary" data-s="buy" ${can ? '' : 'disabled'}>${free ? 'Hire free' : `Hire for ${c.cost} coins`}</button>`;
     if (where === 'hand' && canAct()) btn = '<button type="button" class="fl-btn primary" data-s="play">Play it</button>';
-    return `<div class="lore-head"><span class="fl-big c-${tone(c)}">${ico(tone(c) === 'help' ? (c.draw ? 'draw' : c.retire ? 'retire' : 'wagon') : tone(c))}</span><h2>${esc(c.name)}</h2></div>
+    return `<div class="lore-head"><span class="fl-who c-${tone(c)}">${faceArt(k, ctx.skin || '')}</span><span class="fl-big c-${tone(c)}">${ico(tone(c) === 'help' ? (c.draw ? 'draw' : c.retire ? 'retire' : 'wagon') : tone(c))}</span><h2>${esc(c.name)}</h2></div>
       <div class="lore-box"><p>${esc(who)}</p><p>${esc(fact)}</p></div>
       <p class="lore-rule">${esc(cardText(k))}.${c.cost ? ` Costs ${c.cost} coins in the market.` : ' One of the cards every company starts with.'}</p>
       ${where === 'market' && canAct() && !can ? `<p class="fl-miss">You have ${plural(v.t.coin, 'coin')}.</p>` : ''}
       <div class="fl-actrow">${btn}<button type="button" class="fl-btn" data-s="close">Close</button></div>`;
+  }
+  /** The play on its stage: the kinds of player it needs, two of a kind where it needs three or more. Picture only; the numbers are below it. */
+  const CAST = { drama: ['tragedian', 'leading'], music: ['fiddler', 'cornet'], dance: ['dancer', 'acrobat'] };
+  function sceneHTML(need) {
+    const cast = TALENTS.flatMap(t => CAST[t].slice(0, (need[t] || 0) > 2 ? 2 : need[t] ? 1 : 0)).slice(0, 4);
+    return `<div class="fl-scene" aria-hidden="true">${cast.map(k => faceArt(k, ctx.skin || '', 'xMidYMax meet')).join('')}</div>`;
   }
   function townSheet(i) {
     const v = V(), sh = SHOWS[v.towns[i]], p = me(), you = R().you, cur = v.players[v.turn];
@@ -246,7 +253,7 @@ export function mount(el, ctx) {
     }
     return `<div class="lore-head"><span class="fl-big">${ico('wagon')}</span><h2>${esc(TOWNS[i])}</h2></div>
       <div class="lore-box"><span class="lore-where">${PIN}<span>${esc(TOWN_LORE[TOWNS[i]] || '')}</span></span></div>
-      ${sh ? `<div class="fl-sheetplay"><h3>${esc(sh.name)}</h3><div class="fl-need big">${needHTML(sh.need)}${fame(sh.fame)}</div>
+      ${sh ? `<div class="fl-sheetplay">${sceneHTML(sh.need)}<h3>${esc(sh.name)}</h3><div class="fl-need big">${needHTML(sh.need)}${fame(sh.fame)}</div>
         <p class="lore-story">${esc(PLAY_LORE[sh.name] || '')}</p>
         <p class="lore-rule">${sh.fame} fame.${sh.reward ? ` Reward: ${esc(rewardText(sh.reward))}.` : ''}</p></div>` : '<p class="lore-rule">No play is on the bill here.</p>'}
       ${here.length ? `<p class="lore-rule">Wagons here: ${here.map(qi => esc(nameOf(qi))).join(', ')}.</p>` : ''}
@@ -288,7 +295,7 @@ export function mount(el, ctx) {
     const home = k.seat(e.p), me = e.p === R().you ? 'me' : '', chip = c => k.bit(ico(tone(CARDS[c]) === 'help' ? 'draw' : tone(CARDS[c])));
     if (e.k === 'play') { const pool = k.one('.fl-pool'), hand = me ? a.players[e.p].hand.map(kindOf) : []; e.c.forEach((c, n) => { const i = hand.indexOf(c); if (i >= 0) hand[i] = ''; k.fly(i >= 0 ? k.was('[data-where="hand"]', i) : home, pool, chip(c), { delay: n * 90 }); }); }
     else if (e.k === 'buy') k.fly(k.was('[data-where="market"]', a.market.findIndex(id => kindOf(id) === e.c && !b.market.includes(id))), k.seat(e.p, '[data-a="discard"]'), chip(e.c), { ms: 800 });
-    else if (e.k === 'stage') { const t = k.one(`[data-town="${e.town}"]`); k.fly(t, home, k.bit(ico('fame')), { ms: 800 }); k.float(t, `+${e.fame}`, { cls: me }); k.float(home, `+${e.fame}`, { delay: 700, cls: me }); }
+    else if (e.k === 'stage') { const t = k.one(`[data-town="${e.town}"]`); k.scraps(t, ['#C8263A', '#F2C14E', '#FFF6E4', '#7B2E63'], { n: 16, spread: 80, up: 54, delay: 200 }); k.fly(t, home, k.bit(ico('fame')), { ms: 800 }); k.float(t, `+${e.fame}`, { cls: me }); k.float(home, `+${e.fame}`, { delay: 700, cls: me }); }
   } });
 
   const TAPS = 'button,[data-s]'; // what a tap (or Enter/Space, see keys.js) acts on

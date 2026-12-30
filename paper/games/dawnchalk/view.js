@@ -1,15 +1,15 @@
 // Dawnchalk board for the Open Seat Games website. Draws the server's view and sends moves;
 // the server decides what is legal. Everyone places the same stroke at once, so the board never waits on a turn:
 // you pick two cells, check where the mirror copy lands, and draw. Others' picks stay hidden until all are in.
-import { panes } from '../panes.js?v=my9tk7qs';
+import { panes } from '../panes.js?v=myagzagj';
 import { SIZE, CELLS, COLOURS, CN, MIRRORS, MN, SMUDGE, MIN_SHAPE, BIG_SHAPE, cellName, mirror, sideBySide, hasRoom, draw,
-  shapesOf, shapePoints, scoreOf, strokeOf, aheadOf, totalSteps } from './engine.js?v=my9tk7qs';
-import { PROLOGUE, COLOUR_LORE, MIRROR_LORE } from './lore.js?v=my9tk7qs';
-import { BANGLA } from './bangla.js?v=my9tk7qs';
-import { DESI } from './desi.js?v=my9tk7qs';
-import { reword, swapper, wantsEnglish } from '../reword.js?v=my9tk7qs';
-import { keyboard } from '../keys.js?v=my9tk7qs';
-import { mover, turnOf } from '../moves.js?v=my9tk7qs';
+  shapesOf, shapePoints, scoreOf, strokeOf, aheadOf, totalSteps } from './engine.js?v=myagzagj';
+import { PROLOGUE, COLOUR_LORE, MIRROR_LORE } from './lore.js?v=myagzagj';
+import { BANGLA } from './bangla.js?v=myagzagj';
+import { DESI } from './desi.js?v=myagzagj';
+import { reword, swapper, wantsEnglish } from '../reword.js?v=myagzagj';
+import { keyboard } from '../keys.js?v=myagzagj';
+import { mover, turnOf } from '../moves.js?v=myagzagj';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const cap = s => s[0].toUpperCase() + s.slice(1);
@@ -234,6 +234,7 @@ export function mount(el, ctx) {
     if (e.k !== 'step' || !b.shown) return;
     const mineNow = b.shown.picks[you()];
     if (mineNow) (mineNow.copies || []).forEach(c => k.bump(k.one(`[data-r="mine"] .dc-cell`, c)));
+    if (mineNow && (mineNow.copies || []).length) k.scraps(k.one(`[data-r="mine"] .dc-cell`, mineNow.copies[0]), ['#FFFDF6', '#F29BB2', '#E9B04A', '#7DB2E8'], { n: 8, spread: 44, up: 26, size: 6, delay: 120 });
     e.res.forEach(([g], i) => { const at = i === you() ? k.one('[data-r="mine"]') : k.one(`[data-seat="${i}"]`); if (g) k.float(at, `${g > 0 ? '+' : '−'}${Math.abs(g)}`, { delay: 250, cls: i === you() ? 'me' : '' }); });
   } });
 

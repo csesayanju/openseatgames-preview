@@ -1,15 +1,15 @@
 // Marchmoor board for the Open Seat Games website. Draws the server's view and sends moves; the server decides what is
 // legal. The moor is one SVG (draw.js): tap a region, set how many troops, and confirm with the button under the map or a second tap.
-import { panes } from '../panes.js?v=my9tk7qs';
+import { panes } from '../panes.js?v=myagzagj';
 import { REGIONS, PROVINCES, NEXT, ROUNDS, QUICK_ROUNDS, LAND, CROWN, CARDS, SAME, MIXED, HAND_MAX, PER_TROOP, MIN_TROOPS, BACK_TROOPS, FOLK, FOLK_TROOPS,
-  actor, income, landOf, provincesOf, troopsOf, targets, joined, landings, setWorth, odds } from './engine.js?v=my9tk7qs';
-import { moorSVG, markOf, esc, DEFS } from './draw.js?v=my9tk7qs';
-import { PROLOGUE, STORIES } from './lore.js?v=my9tk7qs';
-import { DESI } from './desi.js?v=my9tk7qs';
-import { BANGLA } from './bangla.js?v=my9tk7qs';
-import { swapper, wantsEnglish } from '../reword.js?v=my9tk7qs';
-import { keyboard } from '../keys.js?v=my9tk7qs';
-import { mover, turnOf } from '../moves.js?v=my9tk7qs';
+  actor, income, landOf, provincesOf, troopsOf, targets, joined, landings, setWorth, odds } from './engine.js?v=myagzagj';
+import { moorSVG, markOf, esc, DEFS } from './draw.js?v=myagzagj';
+import { PROLOGUE, STORIES } from './lore.js?v=myagzagj';
+import { DESI } from './desi.js?v=myagzagj';
+import { BANGLA } from './bangla.js?v=myagzagj';
+import { swapper, wantsEnglish } from '../reword.js?v=myagzagj';
+import { keyboard } from '../keys.js?v=myagzagj';
+import { mover, turnOf } from '../moves.js?v=myagzagj';
 
 const s1 = n => (n === 1 ? '' : 's');
 
@@ -171,7 +171,7 @@ export function mount(el, ctx) {
     if (show >= 0) light = PROVINCES[show].land; else if (my && v.phase === 'follow') light = [v.follow.from, v.follow.to]; else if (sel >= 0 && my && v.phase === 'attack') light = march ? can : [sel, ...targets(v, sel)];
     const map = $('map'), was = [map.scrollLeft, map.scrollTop];
     map.classList.toggle('big', zoom);
-    map.innerHTML = moorSVG(v, { S, names: names(), can, verb, sel: my && v.phase === 'follow' ? v.follow.from : sel, to: my && v.phase === 'follow' ? v.follow.to : to, light, hot: f && !my ? f.to : -1 });
+    map.innerHTML = moorSVG(v, { S, look: ctx.skin || '', names: names(), can, verb, sel: my && v.phase === 'follow' ? v.follow.from : sel, to: my && v.phase === 'follow' ? v.follow.to : to, light, hot: f && !my ? f.to : -1 });
     if (zoom) { map.scrollLeft = was[0]; map.scrollTop = was[1]; }
     $('zoom').textContent = zoom ? S.unzoom : S.zoom; $('zoom').setAttribute('aria-pressed', String(zoom));
     renderAct(can);
@@ -259,7 +259,7 @@ export function mount(el, ctx) {
     const cls = i => (i === you() ? 'me' : ''), home = i => k.seat(i), at = r => k.one(`[data-at="${r}"]`);
     if (e.k === 'turn') { if (e.pts) k.float(home(e.p), `+${e.pts}`, { cls: cls(e.p) }); }
     else if (e.k === 'place') { k.fly(e.p === you() ? k.one('.mm-act') : home(e.p), at(e.r), token(e.p)); k.float(at(e.r), `+${e.n}`, { delay: 600, cls: cls(e.p) }); }
-    else if (e.k === 'fight') { k.fly(at(e.r), at(e.to), token(e.p)); if (e.la) k.float(at(e.r), `−${e.la}`, { delay: 500, cls: cls(e.p) }); if (e.ld) k.float(at(e.to), `−${e.ld}`, { delay: 700, cls: cls(e.q) }); }
+    else if (e.k === 'fight') { k.scraps(at(e.to), ['#FFF6E0', '#4F6B3E', '#7A3E8C', '#C8A45A'], { n: 10, spread: 48, up: 28, delay: 420 }); if (e.won) { const f = el.querySelectorAll('.mm-flag')[e.to]; if (f && f.animate) f.animate([{ transform: 'translateY(-26px) rotate(-7deg)' }, { transform: 'translateY(0) rotate(4deg)', offset: 0.6 }, { transform: 'none' }], { duration: 520, delay: 480, easing: 'ease-out', fill: 'backwards' }); } k.fly(at(e.r), at(e.to), token(e.p)); if (e.la) k.float(at(e.r), `−${e.la}`, { delay: 500, cls: cls(e.p) }); if (e.ld) k.float(at(e.to), `−${e.ld}`, { delay: 700, cls: cls(e.q) }); }
     else if (e.k === 'move') { k.fly(at(e.r), at(e.to), token(e.p)); k.float(at(e.to), `+${e.n}`, { delay: 700, cls: cls(e.p) }); }
     else if (e.k === 'back') k.fly(home(e.p), at(e.r), token(e.p));
     else if (e.k === 'card') k.fly(k.one('.mm-map'), e.p === you() ? k.one('.mm-cards') : home(e.p), e.c && e.p === you() ? k.bit(cardPic(e.c)) : k.bit('+1'));

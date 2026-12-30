@@ -1,13 +1,14 @@
 // Kitefall board for the Open Seat Games website. Draws the server's view and sends moves;
 // the server decides what is legal.
-import { panes } from '../panes.js?v=my9tk7qs';
-import { COLORS, CN, HANDS, EXACT_BASE, PER_TRICK, MISS, colorOf, valueOf, cardName, trumpOf, legal, trickWinner } from './engine.js?v=my9tk7qs';
-import { PROLOGUE, CLUB_LORE, KITE_LORE } from './lore.js?v=my9tk7qs';
-import { DESI, DESI_RW } from './desi.js?v=my9tk7qs';
-import { BANGLA, BANGLA_RW } from './bangla.js?v=my9tk7qs';
-import { reword, swapper, wantsEnglish } from '../reword.js?v=my9tk7qs';
-import { keyboard } from '../keys.js?v=my9tk7qs';
-import { mover, turnOf } from '../moves.js?v=my9tk7qs';
+import { kiteArt } from './kites.js?v=myagzagj';
+import { panes } from '../panes.js?v=myagzagj';
+import { COLORS, CN, HANDS, EXACT_BASE, PER_TRICK, MISS, colorOf, valueOf, cardName, trumpOf, legal, trickWinner } from './engine.js?v=myagzagj';
+import { PROLOGUE, CLUB_LORE, KITE_LORE } from './lore.js?v=myagzagj';
+import { DESI, DESI_RW } from './desi.js?v=myagzagj';
+import { BANGLA, BANGLA_RW } from './bangla.js?v=myagzagj';
+import { reword, swapper, wantsEnglish } from '../reword.js?v=myagzagj';
+import { keyboard } from '../keys.js?v=myagzagj';
+import { mover, turnOf } from '../moves.js?v=myagzagj';
 
 /** Every player-facing word that a skin can change. Desi Tadka lives in desi.js, Bangla in bangla.js; the rules never change. */
 const CLASSIC = { title: 'Kitefall', cn: CN, kite: 'kite', kites: 'kites', gust: 'the gust', gustTitle: 'The gust', ride: 'ride the gust', riding: 'riding the gust',
@@ -45,7 +46,7 @@ export function cardHTML(id, { size = '', gust = false, win = false, cls = '', S
   if (!id) return `<span class="kf-card back ${size}">${ico(S.icon)}</span>`;
   const c = colorOf(id), v = valueOf(id);
   return `<span class="kf-card c-${c} ${size} ${gust ? 'gust' : ''} ${win ? 'win' : ''} ${cls}" aria-label="${S.cn[c]} ${v}${gust ? `, ${S.riding}` : ''}">
-    <b class="v">${v}</b>${ico(KITES[S === DESI ? 'desi' : S === BANGLA ? 'bangla' : 'classic'][c])}<b class="v2">${v}</b></span>`;
+    <b class="v">${v}</b>${kiteArt(KITES[S === DESI ? 'desi' : S === BANGLA ? 'bangla' : 'classic'][c], v)}<b class="v2">${v}</b></span>`;
 }
 
 const rules = S => `<details class="rules"><summary>How to play ${S.title}</summary><ul>
@@ -198,7 +199,7 @@ export function mount(el, ctx) {
     if (e.k === 'play') {
       const to = [...el.querySelectorAll('[data-r="trick"] [data-kite]')].find(x => x.dataset.kite === e.c), h = e.p === R().you && a.players[e.p].hand ? a.players[e.p].hand.indexOf(e.c) : -1;
       if (to) k.fly(h >= 0 ? k.was('.kf-hcard', h) : k.seat(e.p), to, card(e.c, { size: 'sm' }), { onLand: () => k.bump(to) });
-    } else if (e.k === 'trick') { const all = [...el.querySelectorAll('[data-r="trick"] [data-kite]')]; if (b.lastTrick) all.forEach((x, n) => k.fly(x, k.seat(e.p), card(x.dataset.kite, { size: 'sm' }), { delay: 900 + n * 80 })); }
+    } else if (e.k === 'trick') { k.scraps(el.querySelector('[data-r="trick"] .kf-card.win'), ['#FFF8E6', '#FFD27A', '#E4572E', '#3D7DD8', '#3F9E6B'], { n: 12, spread: 64, up: 46, delay: 200 }); const all = [...el.querySelectorAll('[data-r="trick"] [data-kite]')]; if (b.lastTrick) all.forEach((x, n) => k.fly(x, k.seat(e.p), card(x.dataset.kite, { size: 'sm' }), { delay: 900 + n * 80 })); }
     else if (e.k === 'score') e.pts.forEach((p, i) => k.float(k.seat(i), `${p > 0 ? '+' : '−'}${Math.abs(p)}`, { delay: 300, cls: i === R().you ? 'me' : '' }));
   } });
 

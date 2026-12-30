@@ -1,9 +1,9 @@
 // Sootwater's "Watch a round" (played by web/demo.js on the real board, through the real engine): a mill, a canal, a sale, then an ironworks on someone else's coal.
-import { setup, NODES, EDGES, LOAN, LOAN_INCOME } from './engine.js?v=my9tk7qs';
-import { BANGLA } from './bangla.js?v=my9tk7qs';
-import { DESI } from './desi.js?v=my9tk7qs';
-import { swapper } from '../reword.js?v=my9tk7qs';
-import { NAMES, seeded, others } from '../demokit.js?v=my9tk7qs';
+import { setup, NODES, EDGES, LOAN, LOAN_INCOME } from './engine.js?v=myagzagj';
+import { BANGLA } from './bangla.js?v=myagzagj';
+import { DESI } from './desi.js?v=myagzagj';
+import { swapper } from '../reword.js?v=myagzagj';
+import { NAMES, seeded, others } from '../demokit.js?v=myagzagj';
 
 const SAY = {
   '': {
