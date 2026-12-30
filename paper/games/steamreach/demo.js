@@ -1,7 +1,7 @@
 // Steamreach's "Watch a round" (played by web/demo.js on the real board, through the real engine): lay track, issue a share, haul cloth, get a bigger engine.
-import { setup, EDGES, SHARE_CASH, SHARE_POINTS, INCOME_POINTS } from './engine.js?v=my97rjhx';
-import { skinOf } from './view.js?v=my97rjhx';
-import { seeded, others } from '../demokit.js?v=my97rjhx';
+import { setup, EDGES, SHARE_CASH, SHARE_POINTS, INCOME_POINTS } from './engine.js?v=my9meud3';
+import { skinOf } from './view.js?v=my9meud3';
+import { seeded, others } from '../demokit.js?v=my9meud3';
 
 const SAY = {
   '': {

@@ -1,15 +1,15 @@
 // Dawnchalk board for the Open Seat Games website. Draws the server's view and sends moves;
 // the server decides what is legal. Everyone places the same stroke at once, so the board never waits on a turn:
 // you pick two cells, check where the mirror copy lands, and draw. Others' picks stay hidden until all are in.
-import { panes } from '../panes.js?v=my97rjhx';
+import { panes } from '../panes.js?v=my9meud3';
 import { SIZE, CELLS, COLOURS, CN, MIRRORS, MN, SMUDGE, MIN_SHAPE, BIG_SHAPE, cellName, mirror, sideBySide, hasRoom, draw,
-  shapesOf, shapePoints, scoreOf, strokeOf, aheadOf, totalSteps } from './engine.js?v=my97rjhx';
-import { PROLOGUE, COLOUR_LORE, MIRROR_LORE } from './lore.js?v=my97rjhx';
-import { BANGLA } from './bangla.js?v=my97rjhx';
-import { DESI } from './desi.js?v=my97rjhx';
-import { reword, swapper, wantsEnglish } from '../reword.js?v=my97rjhx';
-import { keyboard } from '../keys.js?v=my97rjhx';
-import { mover, turnOf } from '../moves.js?v=my97rjhx';
+  shapesOf, shapePoints, scoreOf, strokeOf, aheadOf, totalSteps } from './engine.js?v=my9meud3';
+import { PROLOGUE, COLOUR_LORE, MIRROR_LORE } from './lore.js?v=my9meud3';
+import { BANGLA } from './bangla.js?v=my9meud3';
+import { DESI } from './desi.js?v=my9meud3';
+import { reword, swapper, wantsEnglish } from '../reword.js?v=my9meud3';
+import { keyboard } from '../keys.js?v=my9meud3';
+import { mover, turnOf } from '../moves.js?v=my9meud3';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const cap = s => s[0].toUpperCase() + s.slice(1);

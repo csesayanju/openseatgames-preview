@@ -1,15 +1,15 @@
 // Hopnight board for the Open Seat Games website. Draws the server's view and sends picks; the server decides
 // what is legal. Everyone picks at once (see engine.js), so the board shows only your own pick until the reveal.
-import { panes } from '../panes.js?v=my97rjhx';
-import { STALLS, FIRST, LONE, WAIT, STALL_NAME, hourOf, hourNow, actors } from './engine.js?v=my97rjhx';
-import { PROLOGUE, STALL_LORE } from './lore.js?v=my97rjhx';
-import { DESI } from './desi.js?v=my97rjhx';
-import { BANGLA } from './bangla.js?v=my97rjhx';
-import { swapper, wantsEnglish } from '../reword.js?v=my97rjhx';
-import { keyboard } from '../keys.js?v=my97rjhx';
-import { sceneDefs, traveller } from '../scenery.js?v=my97rjhx';
-import { still, fly, float, bump } from '../motion.js?v=my97rjhx';
-import { SHAPES, FAIR, landSVG, fairSVG, spot } from './map.js?v=my97rjhx';
+import { panes } from '../panes.js?v=my9meud3';
+import { STALLS, FIRST, LONE, WAIT, STALL_NAME, hourOf, hourNow, actors } from './engine.js?v=my9meud3';
+import { PROLOGUE, STALL_LORE } from './lore.js?v=my9meud3';
+import { DESI } from './desi.js?v=my9meud3';
+import { BANGLA } from './bangla.js?v=my9meud3';
+import { swapper, wantsEnglish } from '../reword.js?v=my9meud3';
+import { keyboard } from '../keys.js?v=my9meud3';
+import { sceneDefs, traveller } from '../scenery.js?v=my9meud3';
+import { still, fly, float, bump } from '../motion.js?v=my9meud3';
+import { SHAPES, FAIR, landSVG, fairSVG, spot } from './map.js?v=my9meud3';
 
 const join = (xs, and = 'and') => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} ${and} ${xs[xs.length - 1]}`);
 const s1 = n => (n === 1 ? '' : 's');

@@ -1,18 +1,18 @@
 // Tilewick board for the Open Seat Games website. Draws the server's view and sends moves; the server decides what is
 // legal. A turn: pick a place on the map, turn the tile until you like it, choose where a helper stands, then confirm.
 // The map pans and zooms: drag, pinch, the wheel, the arrow keys, or the buttons on its corner.
-import { panes } from '../panes.js?v=my97rjhx';
+import { panes } from '../panes.js?v=my9meud3';
 import {
   TILES, HELPERS, ROAD, TOWN, TOWN_OPEN, MARKET, MARKET_OPEN, SHRINE, FIELD,
   features, places, preview, standable, pointsOf, worthOf, holders, totals, drawsFor,
-} from './engine.js?v=my97rjhx';
-import { tileArt, tileSVG, helperArt, spotOf } from './draw.js?v=my97rjhx';
-import { PROLOGUE, STORIES } from './lore.js?v=my97rjhx';
-import { DESI } from './desi.js?v=my97rjhx';
-import { BANGLA } from './bangla.js?v=my97rjhx';
-import { swapper, wantsEnglish } from '../reword.js?v=my97rjhx';
-import { keyboard } from '../keys.js?v=my97rjhx';
-import { mover, turnOf } from '../moves.js?v=my97rjhx';
+} from './engine.js?v=my9meud3';
+import { tileArt, tileSVG, helperArt, spotOf } from './draw.js?v=my9meud3';
+import { PROLOGUE, STORIES } from './lore.js?v=my9meud3';
+import { DESI } from './desi.js?v=my9meud3';
+import { BANGLA } from './bangla.js?v=my9meud3';
+import { swapper, wantsEnglish } from '../reword.js?v=my9meud3';
+import { keyboard } from '../keys.js?v=my9meud3';
+import { mover, turnOf } from '../moves.js?v=my9meud3';
 
 const s1 = n => (n === 1 ? '' : 's');
 const pt = n => `${n} point${s1(n)}`;
@@ -172,6 +172,7 @@ export function mount(el, ctx) {
     const endBy = new Map((v.end || []).map(e => [e.k, e.n]));
     const roving = sel ? `${sel.x},${sel.y}` : spots.length ? `${spots[0].x},${spots[0].y}` : '';
     return `<svg class="tw-svg" preserveAspectRatio="xMidYMid meet">
+      <g class="tw-thick" aria-hidden="true">${[[9, 15], [0, 7]].map(([a, b]) => `<path d="${v.tiles.map(q => `M${q[0] * 100 - 50 + a} ${q[1] * 100 - 50 + b}h100v100h-100z`).join('')}"/>`).join('')}</g>
       ${v.tiles.map((q, i) => at(q[0], q[1], tileArt(q[2], q[3], art) + (i === last ? '<rect class="tw-new" x="-48" y="-48" width="96" height="96" rx="3"/>' : '') + (lit && lit.has(i) ? '<rect class="tw-lit" x="-47" y="-47" width="94" height="94" rx="3"/>' : ''), 'tw-tile')).join('')}
       ${act ? spots.map(c => { const on = sel && sel.x === c.x && sel.y === c.y, id = `${c.x},${c.y}`; return at(c.x, c.y, on ? '' : '<rect class="tw-hit" x="-50" y="-50" width="100" height="100"/><rect class="tw-spot" x="-42" y="-42" width="84" height="84" rx="10"/><path class="tw-plus" d="M-12 0h24M0-12v24"/>', on ? 'tw-here' : 'tw-place', on ? '' : `data-spot="${id}" aria-label="${esc(S.spotLabel(S.where(c.x, c.y), c.turns.length))}" ${id === roving ? 'tabindex="0" role="button"' : 'data-nokey'}`); }).join('') : ''}
       ${ghost ? `<g class="tw-ghost" transform="translate(${ghost[0] * 100} ${ghost[1] * 100})" data-spot="${ghost[0]},${ghost[1]}" tabindex="0" role="button" aria-label="${esc(S.spotOn(S.where(ghost[0], ghost[1])))}">${tileArt(ghost[2], ghost[3], art)}<rect class="tw-ring" x="-50" y="-50" width="100" height="100" rx="3"/></g>` : ''}
