@@ -1,19 +1,19 @@
 // Open Seat Games website: a table room: lobby, the game board, the shared results panel, reactions.
-import { play, isMuted } from './sfx.js?v=mybgu5ov';
-import { deviceId, track } from './stats.js?v=mybgu5ov';
-import { qrSVG } from './qr.js?v=mybgu5ov';
-import { siteLook, wordsFor, SWATCH } from './looks.js?v=mybgu5ov';
-import { startMusic, stopMusic, isMusicOn } from './music.js?v=mybgu5ov';
-import { warmGame, GAMES, LOOKS, REACT, blurbFor, timeFor, SIDES, sideChips, pageLook, W, showLook, picker, bnOn, lookName, WS_API, $, esc, langHTML, lsSet, PID, myName, canShare, toast, rememberTable, forgetTable, turnAlert, setConn, tourMod, soundCheck, setTourButton, levelChips, quickChip, lsGet, newPid, siteBase, tableLink, gameLink, challengeFor, rememberCrew, API, busyHTML, bare } from './core.js?v=mybgu5ov';
-import { busyAt, busyRecheck } from './busy.js?v=mybgu5ov';
-import { DEMOS } from './games/demos.js?v=mybgu5ov';
-import { still } from './games/motion.js?v=mybgu5ov';
-import { wantsEnglish } from './games/reword.js?v=mybgu5ov';
-import { phoneBoard } from './phone.js?v=mybgu5ov';
-import { tape, playBack, closeReplay } from './replay.js?v=mybgu5ov';
-import { nightWords, planChips, togglePlan, timeLine, scoreHTML, listHTML, gameNo, champLine, nextName, askTV } from './night.js?v=mybgu5ov';
-import { tvPanel } from './tv.js?v=mybgu5ov';
-import { reviewWords } from './reviewwords.js?v=mybgu5ov';
+import { play, isMuted } from './sfx.js?v=mybhzgkh';
+import { deviceId, track } from './stats.js?v=mybhzgkh';
+import { qrSVG } from './qr.js?v=mybhzgkh';
+import { siteLook, wordsFor, SWATCH } from './looks.js?v=mybhzgkh';
+import { startMusic, stopMusic, isMusicOn } from './music.js?v=mybhzgkh';
+import { warmGame, GAMES, LOOKS, REACT, blurbFor, timeFor, SIDES, sideChips, pageLook, W, showLook, picker, bnOn, lookName, WS_API, $, esc, langHTML, lsSet, PID, myName, canShare, toast, rememberTable, forgetTable, turnAlert, setConn, tourMod, soundCheck, setTourButton, levelChips, quickChip, lsGet, newPid, siteBase, tableLink, gameLink, challengeFor, rememberCrew, API, busyHTML, bare } from './core.js?v=mybhzgkh';
+import { busyAt, busyRecheck } from './busy.js?v=mybhzgkh';
+import { DEMOS } from './games/demos.js?v=mybhzgkh';
+import { still } from './games/motion.js?v=mybhzgkh';
+import { wantsEnglish } from './games/reword.js?v=mybhzgkh';
+import { phoneBoard } from './phone.js?v=mybhzgkh';
+import { tape, playBack, closeReplay } from './replay.js?v=mybhzgkh';
+import { nightWords, planChips, togglePlan, timeLine, scoreHTML, listHTML, gameNo, champLine, nextName, askTV } from './night.js?v=mybhzgkh';
+import { tvPanel } from './tv.js?v=mybhzgkh';
+import { reviewWords } from './reviewwords.js?v=mybhzgkh';
 
 /* ================= room ================= */
 const BAR_ICON = {
@@ -500,7 +500,7 @@ export function roomView(code, key = '', big = false) {
    *  Nothing until that file has loaded, in games without points, or when the rows wouldn't add up. */
   let sheets = null;
   function scoreTable(r, rk, name) {
-    if (!sheets) { if (sheets === null) { sheets = false; import('./scores.js?v=mybgu5ov').then(m => { sheets = m; if (alive && mode === 'game') renderResults(); }).catch(() => { sheets = null; }); } return ''; }
+    if (!sheets) { if (sheets === null) { sheets = false; import('./scores.js?v=mybhzgkh').then(m => { sheets = m; if (alive && mode === 'game') renderResults(); }).catch(() => { sheets = null; }); } return ''; }
     const s = snap.view && sheets.scoreSheet(r.game, snap.view, GAMES[r.game].engine, rk); if (!s) return '';
     const team = isTeam(rk), cols = team ? [0] : rk.map(x => x.seat), num = x => (x < 0 ? '−' + -x : String(x));
     const row = (label, cells, best) => `<tr><th scope="row">${esc(label)}</th>${cols.map(i => `<td${best && cells[i] === best ? ' class="best"' : cells[i] ? '' : ' class="nil"'}>${num(cells[i])}</td>`).join('')}</tr>`;
@@ -520,7 +520,7 @@ export function roomView(code, key = '', big = false) {
   function gotRecord(m) {
     if (!snap || snap.room.status !== 'over' || m.game !== snap.room.game) return;
     record = { game: m.game, rec: { first: m.first, moves: m.moves } };
-    import('./review.js?v=mybgu5ov').then(x => {
+    import('./review.js?v=mybhzgkh').then(x => {
       if (!alive || !record || !record.rec || !snap || !snap.room.seats.length) return;
       const r = snap.room;
       try { stats = x.quickStats(GAMES[r.game].engine, record.rec, { look: rvLook(), names: r.seats.map(s => s.name), you: r.you, word: gameView && gameView.word }); } catch { record = false; }
@@ -540,7 +540,7 @@ export function roomView(code, key = '', big = false) {
     const r = snap.room, id = r.game, key = `review-${id}`; let past = []; try { past = JSON.parse(lsGet(key) || '[]'); } catch { /* start again */ }
     const mine = asked; // each game counts once in "your last reviews"
     track('review', id);
-    import('./review.js?v=mybgu5ov').then(x => x.openReview({ id, skin: r.skin || '', english: wantsEnglish(), name: bare(lookName(id, r.skin) || GAMES[id].meta.name), seats: r.seats.map(s => ({ name: s.name, bot: !!s.bot })), you: r.you, rec: record.rec, link: gameLink(id, 'review'), toast,
+    import('./review.js?v=mybhzgkh').then(x => x.openReview({ id, skin: r.skin || '', english: wantsEnglish(), name: bare(lookName(id, r.skin) || GAMES[id].meta.name), seats: r.seats.map(s => ({ name: s.name, bot: !!s.bot })), you: r.you, rec: record.rec, link: gameLink(id, 'review'), toast,
       past: past.filter(p => p.at !== mine || p.code !== code).map(p => p.acc),
       onScore: acc => { lsSet(key, JSON.stringify([...past.filter(p => p.at !== mine || p.code !== code), { acc, at: mine, code }].slice(-10))); } })).catch(() => toast(W.loadFail));
   }
@@ -714,7 +714,7 @@ export function roomView(code, key = '', big = false) {
     // the coach needs the suggested moves: they are on, or you are the host with only bots to play against
     const canTeach = r.you >= 0 && r.status === 'playing' && !r.weekly && (r.hints || (r.isHost && alone()));
     closeReveal(); hold('tour', true);
-    import('./coach.js?v=mybgu5ov').then(c => {
+    import('./coach.js?v=mybhzgkh').then(c => {
       if (!alive || mode !== 'game') return;
       c.shortGuide({ id, look: guideLook(), name: guideName(), teach: canTeach && !coach && !learning, done: key => {
         lsSet(`howto-${id}`, '1');
@@ -731,7 +731,7 @@ export function roomView(code, key = '', big = false) {
     const r = snap.room, id = r.game, look = guideLook(), name = guideName();
     sessionStorage.setItem('osg-learn', code);
     if (r.isHost && alone()) { if (!r.hints) send({ t: 'hints', on: true }); if (r.level !== 'easy') send({ t: 'level', level: 'easy' }); }
-    Promise.all([import('./coach.js?v=mybgu5ov'), import(`./games/${id}/howto.js?v=mybgu5ov`)]).then(([c, h]) => {
+    Promise.all([import('./coach.js?v=mybhzgkh'), import(`./games/${id}/howto.js?v=mybhzgkh`)]).then(([c, h]) => {
       if (!alive || mode !== 'game' || snap.room.game !== id) return;
       coach = c.makeCoach({ id, code, look, name, slides: look && h.skinned ? h.skinned(look) : h.slides }); renderHints(); seeCoach();
     }).catch(() => {}); // the suggested moves are still there
@@ -749,7 +749,7 @@ export function roomView(code, key = '', big = false) {
     const id = snap.room.game, skin = snap.room.skin || '';
     if (!DEMOS[id]) return rulesTour();
     closeReveal(); hold('tour', true);
-    import('./demo.js?v=mybgu5ov').then(d => d.playDemo({ id, skin, english: wantsEnglish(), name: guideName(),
+    import('./demo.js?v=mybhzgkh').then(d => d.playDemo({ id, skin, english: wantsEnglish(), name: guideName(),
       onClose: () => { lsSet(`howto-${id}`, '1'); hold('tour', false); }, onRules: rulesTour })).catch(rulesTour);
     return true;
   }
@@ -758,7 +758,7 @@ export function roomView(code, key = '', big = false) {
     if (mode !== 'game' || !snap) return false;
     const id = snap.room.game, skin = snap.room.skin || '', name = lookName(id, skin) || (GAMES[id] && GAMES[id].meta.name) || id;
     closeReveal(); hold('tour', true);
-    Promise.all([tourMod(), import(`./games/${id}/howto.js?v=mybgu5ov`)])
+    Promise.all([tourMod(), import(`./games/${id}/howto.js?v=mybhzgkh`)])
       .then(([t, g]) => t.startTour({ steps: (skin && g.skinned ? g.skinned(skin) : g.slides).map(sl => ({ ...sl, html: true, pad: 6 })), key: `osg-howto-${id}`, onClose: () => hold('tour', false),
         artClass: { glasshouse: 'gh', tidemark: 'tm', fogbound: 'fb', emberdeep: 'ed', kitefall: 'kf', ironvale: 'iv', steamreach: 'sr', nightfeast: 'nf', loomhall: 'lh', footlight: 'fl', dawnchalk: 'dc', floodward: 'fw', glimpse: 'gl', hopnight: 'hn',
   shoalhold: 'sh',
@@ -780,7 +780,7 @@ export function roomView(code, key = '', big = false) {
     clearTimeout(tasteTimer); startMusic(theme);
     tasteTimer = setTimeout(() => { if (mode === 'lobby') stopMusic(); }, 3000);
   }
-  function teardownGame() { coach = null; closeReplay(); past.clear(); if (phone) phone.destroy(); phone = null; const gd = $('pf-guide'); if (gd) gd.remove(); closeReveal(); if (document.querySelector('.pf-review')) import('./review.js?v=mybgu5ov').then(x => x.closeReview()).catch(() => {}); record = stats = null; asked = ''; hold('tour', false); main.classList.remove('pf-ingame'); stopMusic(); gameMod = null; lastSeq = null; setTourButton(false); tourMod().then(t => t.closeTour()).catch(() => {}); if (document.querySelector('.pf-demo')) import('./demo.js?v=mybgu5ov').then(d => d.closeDemo()); toldTurns.clear(); moment = null; if (gameView) { gameView.destroy(); gameView = null; } gameEl = null; }
+  function teardownGame() { coach = null; closeReplay(); past.clear(); if (phone) phone.destroy(); phone = null; const gd = $('pf-guide'); if (gd) gd.remove(); closeReveal(); if (document.querySelector('.pf-review')) import('./review.js?v=mybhzgkh').then(x => x.closeReview()).catch(() => {}); record = stats = null; asked = ''; hold('tour', false); main.classList.remove('pf-ingame'); stopMusic(); gameMod = null; lastSeq = null; setTourButton(false); tourMod().then(t => t.closeTour()).catch(() => {}); if (document.querySelector('.pf-demo')) import('./demo.js?v=mybhzgkh').then(d => d.closeDemo()); toldTurns.clear(); moment = null; if (gameView) { gameView.destroy(); gameView = null; } gameEl = null; }
 
   function skinPicker(r, g) {
     const ks = g ? (g.meta.skins || []).filter(k => LOOKS[k] && LOOKS[k].games[r.game]) : [];

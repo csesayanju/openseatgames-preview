@@ -1,11 +1,11 @@
 // Open Seat Games website: the home page (game list, filters, open tables, Play vs bots and name pop-ups).
-import { wordsIn } from './coach.js?v=mybgu5ov';
-import { cover } from './covers.js?v=mybgu5ov';
-import { dailyArt, weeklyArt, nightArt, GROUP_ART } from './homeart.js?v=mybgu5ov';
-import { deviceId, track } from './stats.js?v=mybgu5ov';
-import { pageOf, warmGame, GAMES, FIND, isQuick, isEasy, isLight, LEVELS, LOOKS, meHTML, bestBots, bare, installHTML, blurbFor, TIME_BN, timeFor, SIDES, sideChips, pageLook, W, picker, bnOn, lookName, looksOf, API, $, esc, langHTML, lsGet, lsSet, myName, toast, recentTables, tourMod, takePendingTour, botLevel, levelChips, quickChip, setChallenge, crews, forgetCrew, newPid, maxMinutes, busyHTML, PID } from './core.js?v=mybgu5ov';
-import { nightWords, askNight, askTV, tellHost } from './night.js?v=mybgu5ov';
-import { busyAt, busyRecheck } from './busy.js?v=mybgu5ov';
+import { wordsIn } from './coach.js?v=mybhzgkh';
+import { cover } from './covers.js?v=mybhzgkh';
+import { dailyArt, weeklyArt, nightArt, GROUP_ART } from './homeart.js?v=mybhzgkh';
+import { deviceId, track } from './stats.js?v=mybhzgkh';
+import { pageOf, warmGame, GAMES, FIND, isQuick, isEasy, isLight, LEVELS, LOOKS, meHTML, bestBots, bare, installHTML, blurbFor, TIME_BN, timeFor, SIDES, sideChips, pageLook, W, picker, bnOn, lookName, looksOf, API, $, esc, langHTML, lsGet, lsSet, myName, toast, recentTables, tourMod, takePendingTour, botLevel, levelChips, quickChip, setChallenge, crews, forgetCrew, newPid, maxMinutes, busyHTML, PID } from './core.js?v=mybhzgkh';
+import { nightWords, askNight, askTV, tellHost } from './night.js?v=mybhzgkh';
+import { busyAt, busyRecheck } from './busy.js?v=mybhzgkh';
 
 export let wantPlayers = '', wantQuick = false, wantEasy = false; // the home page's filters
 
