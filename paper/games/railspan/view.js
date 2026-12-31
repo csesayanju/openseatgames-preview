@@ -1,19 +1,19 @@
 // Railspan board for the Open Seat Games website. Draws the server's view and sends moves; the server decides what is
 // legal. Claiming a route is always two taps: a track on the map (or a city, or a line in the list), then how to pay.
-import { panes } from '../panes.js?v=mybj7nt4';
+import { panes } from '../panes.js?v=mybmwxe9';
 import {
   COLORS, OPEN, SWEEP, TRAINS, QUICK_TRAINS, LOW_TRAINS, LONGEST, DRAW, START_TICKETS, START_KEEP, QUICK_TICKETS, QUICK_KEEP, DOUBLES_FROM,
   CITY, ROUTES, ADJ, TICKETS, routePoints, closed, payments, ticketDone,
-} from './engine.js?v=mybj7nt4';
-import { sceneDefs } from '../scenery.js?v=mybj7nt4';
-import { mapSVG, MARK, PIECES_RS, onTable as spotOf, slotsOf } from './map.js?v=mybj7nt4';
-import { PROLOGUE, CITY_LORE } from './lore.js?v=mybj7nt4';
-import { DESI } from './desi.js?v=mybj7nt4';
-import { BANGLA } from './bangla.js?v=mybj7nt4';
-import { swapper, wantsEnglish } from '../reword.js?v=mybj7nt4';
-import { keyboard } from '../keys.js?v=mybj7nt4';
-import { mover, turnOf } from '../moves.js?v=mybj7nt4';
-import { tableView } from '../tableview.js?v=mybj7nt4';
+} from './engine.js?v=mybmwxe9';
+import { sceneDefs } from '../scenery.js?v=mybmwxe9';
+import { mapSVG, MARK, PIECES_RS, onTable as spotOf, slotsOf } from './map.js?v=mybmwxe9';
+import { PROLOGUE, CITY_LORE } from './lore.js?v=mybmwxe9';
+import { DESI } from './desi.js?v=mybmwxe9';
+import { BANGLA } from './bangla.js?v=mybmwxe9';
+import { swapper, wantsEnglish } from '../reword.js?v=mybmwxe9';
+import { keyboard } from '../keys.js?v=mybmwxe9';
+import { mover, turnOf } from '../moves.js?v=mybmwxe9';
+import { tableView } from '../tableview.js?v=mybmwxe9';
 
 const s1 = n => (n === 1 ? '' : 's');
 const COLOR = { r: 'red', b: 'blue', g: 'green', y: 'yellow', v: 'violet', k: 'black', w: 'wild' };
@@ -293,7 +293,7 @@ export function mount(el, ctx) {
   }
   function onKey(e) { if (e.key === 'Escape' && sheet) closeSheet(); }
   el.addEventListener('click', onClick);
-  if (ctx.table) table = tableView(el, { pane: '.p-map', skin: MAP || (ctx.skin === 'bangla' ? '' : ctx.skin) || '', load: () => import('./table.js?v=mybj7nt4'), state: () => { const d = el.querySelector('.rs-map :focus-visible')?.dataset; return onTable && { ...onTable, focus: d && d.city !== undefined ? `c${d.city}` : '' }; }, tap(k) {
+  if (ctx.table) table = tableView(el, { pane: '.p-map', skin: MAP || (ctx.skin === 'bangla' ? '' : ctx.skin) || '', load: () => import('./table.js?v=mybmwxe9'), state: () => { const d = el.querySelector('.rs-map :focus-visible')?.dataset; return onTable && { ...onTable, focus: d && d.city !== undefined ? `c${d.city}` : '' }; }, tap(k) {
     const n = +k.slice(1); if (k === 'deck') { if (canAct()) send({ k: 'deck' }); } else if (k[0] === 'o') { if (canAct()) send({ k: 'open', i: n }); } else openSheet(k[0] === 'c' ? { kind: 'city', i: n } : { kind: 'link', link: n }, null);
   } });
   const unkeys = keyboard(el, TAPS);
