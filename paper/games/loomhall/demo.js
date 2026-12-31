@@ -1,6 +1,6 @@
 // Loomhall's "Watch a round" (played by web/demo.js on the real board, through the real engine): finish a row, pay silk, make a pair.
-import { setup, COLOUR_LINE, MOTIF_LINE, PAIR, FIRST, LATER, FREE_STEPS } from './engine.js?v=myahwean';
-import { seeded, others, NAMES, ta } from '../demokit.js?v=myahwean';
+import { setup, COLOUR_LINE, MOTIF_LINE, PAIR, FIRST, LATER, FREE_STEPS } from './engine.js?v=mybfywjv';
+import { seeded, others, NAMES, ta } from '../demokit.js?v=mybfywjv';
 
 const SAY = {
   '': {

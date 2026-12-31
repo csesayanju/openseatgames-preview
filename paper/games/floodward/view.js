@@ -1,16 +1,16 @@
 // Floodward board for the Open Seat Games website. Draws the server's view and sends picks;
 // the server decides what is legal. Everyone picks at once (see engine.js), so the board only
 // shows your own pick and who else has picked, never what.
-import { panes } from '../panes.js?v=myahwean';
-import { KINDS, HIGH, cardOf, helpOf, threatAt, dryCount, lampFits } from './engine.js?v=myahwean';
-import { PROLOGUE, LORE } from './lore.js?v=myahwean';
-import { DESI } from './desi.js?v=myahwean';
-import { BANGLA } from './bangla.js?v=myahwean';
-import { swapper, wantsEnglish } from '../reword.js?v=myahwean';
-import { keyboard } from '../keys.js?v=myahwean';
-import { sceneDefs } from '../scenery.js?v=myahwean';
-import { PIECES_FW, SHAPES, landSVG, floodSVG } from './map.js?v=myahwean';
-import { mover, turnOf } from '../moves.js?v=myahwean';
+import { panes } from '../panes.js?v=mybfywjv';
+import { KINDS, HIGH, cardOf, helpOf, threatAt, dryCount, lampFits } from './engine.js?v=mybfywjv';
+import { PROLOGUE, LORE } from './lore.js?v=mybfywjv';
+import { DESI } from './desi.js?v=mybfywjv';
+import { BANGLA } from './bangla.js?v=mybfywjv';
+import { swapper, wantsEnglish } from '../reword.js?v=mybfywjv';
+import { keyboard } from '../keys.js?v=mybfywjv';
+import { sceneDefs } from '../scenery.js?v=mybfywjv';
+import { PIECES_FW, SHAPES, landSVG, floodSVG } from './map.js?v=mybfywjv';
+import { mover, turnOf } from '../moves.js?v=mybfywjv';
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 /** Every player-facing word. Desi Tadka (Baandh, the Kosi) lives in desi.js, Bangla (বাদাবন, the Sundarbans) in
@@ -103,7 +103,7 @@ export function mount(el, ctx) {
   el.innerHTML = `${ICONS}<div class="fw-board">
     <div class="fw-main">
       <section class="fw-pane" data-r="status"></section>
-      <section class="fw-pane fw-river"><h2 class="fw-label"><span>${esc(S.river)}</span><span class="fw-sub">${esc(S.upstream)} → ${esc(S.downstream)}</span></h2><div class="fw-mapbox"><div class="fw-map">${sceneDefs(PIECES_FW)}${landSVG('wide', land)}${landSVG('tall', land)}<div data-r="river"></div></div></div></section>
+      <section class="fw-pane fw-river"><h2 class="fw-label"><span>${esc(S.river)}</span><span class="fw-sub">${esc(S.upstream)} → ${esc(S.downstream)}</span></h2><div class="fw-mapbox"><div class="fw-map" data-own>${sceneDefs(PIECES_FW)}${landSVG('wide', land)}${landSVG('tall', land)}<div data-r="river"></div></div></div></section>
       <section class="fw-pane"><h2 class="fw-label">${esc(S.hand)}</h2><div data-r="hand"></div><div data-r="act"></div></section>
     </div>
     <div class="fw-side">
