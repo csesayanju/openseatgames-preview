@@ -1,6 +1,6 @@
 // Hopnight's "Watch a round" (played by web/demo.js on the real board, through the real engine). Every number in the text comes from the state.
-import { setup, LONE, FIRST } from './engine.js?v=mybhzgkh';
-import { skinOf } from './view.js?v=mybhzgkh';
+import { setup, LONE, FIRST } from './engine.js?v=mybj7nt4';
+import { skinOf } from './view.js?v=mybj7nt4';
 
 const SAY = {
   '': {

@@ -19,7 +19,7 @@ export function tableView(el, { pane, skin = '', load, state, tap }) {
   btn.type = 'button'; btn.className = 'tb-switch'; box.classList.add('tb-pane'); box.prepend(btn);
   let stage = null, bar = null, table = null, scene = null, on = false, busy = false, gone = false, tall = false, eye = null;
   const label = () => { btn.innerHTML = `${I(on ? ICON.flat : ICON.cube)}<span>${on ? W.off : W.on}</span>`; };
-  const draw = () => { if (!table || !on) return; const s = state(); if (s) table.draw(scene(s, { tall, again: draw })); };
+  const draw = () => { if (!table || !on) return; const s = state(); if (s) table.draw(scene(s, { tall, small: stage.clientWidth < 480, again: draw })); };
   const shape = () => { const t = stage.clientWidth < stage.clientHeight * 1.5, was = tall; tall = t; return was !== t; }; // a narrow window has the players' things in front and behind, not beside
   function close(why = '') {
     if (eye) eye.disconnect(); eye = null;
@@ -30,7 +30,7 @@ export function tableView(el, { pane, skin = '', load, state, tap }) {
   async function open() {
     if (busy || on) return; busy = true; btn.disabled = true;
     try {
-      const [kit, game] = await Promise.all([import('../table/table3d.js?v=mybhzgkh'), load()]); if (gone) return;
+      const [kit, game] = await Promise.all([import('../table/table3d.js?v=mybj7nt4'), load()]); if (gone) return;
       stage = document.createElement('div'); stage.className = 'tb-stage';
       stage.innerHTML = `<canvas aria-hidden="true"></canvas><p class="tb-tip">${W.tip}</p>`;
       bar = document.createElement('div'); bar.className = 'tb-tools'; bar.innerHTML = `${[['near', W.near], ['far', W.far], ['turn', W.turn], ['top', W.top]].map(([k, t]) => `<button type="button" data-tb="${k}" aria-label="${t}" title="${t}">${I(ICON[k])}</button>`).join('')}`; btn.after(bar);

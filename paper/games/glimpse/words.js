@@ -1,7 +1,7 @@
 // Glimpse words for the Classic look. desi.js and bangla.js have the same keys in their own words; view.js and
 // howto.js draw only from these tables. Numbers come from the engine's constants, never typed in by hand.
-import { SLOTS, COINS, FEE, SET } from './engine.js?v=mybhzgkh';
-import { PROLOGUE, LORE } from './lore.js?v=mybhzgkh';
+import { SLOTS, COINS, FEE, SET } from './engine.js?v=mybj7nt4';
+import { PROLOGUE, LORE } from './lore.js?v=mybj7nt4';
 
 const s = n => (n === 1 ? '' : 's');
 

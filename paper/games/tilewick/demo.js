@@ -1,6 +1,6 @@
 // Tilewick's "Watch a round" (played by web/demo.js on the real board, through the real engine): a road from its first tile to its last.
-import { setup, typeOf, HELPERS, TOWN, SHRINE, FIELD } from './engine.js?v=mybhzgkh';
-import { seeded, others, NAMES } from '../demokit.js?v=mybhzgkh';
+import { setup, typeOf, HELPERS, TOWN, SHRINE, FIELD } from './engine.js?v=mybj7nt4';
+import { seeded, others, NAMES } from '../demokit.js?v=mybj7nt4';
 
 const SAY = {
   '': {
