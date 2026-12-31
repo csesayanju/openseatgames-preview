@@ -1,6 +1,6 @@
 // Emberdeep's "Watch a round" (played by web/demo.js on the real board, through the real engine).
-import { setup, FULL, GOAL, CAVE_IN, cartValue, cracksOf } from './engine.js?v=mybfywjv';
-import { seeded, others, NAMES, ta } from '../demokit.js?v=mybfywjv';
+import { setup, FULL, GOAL, CAVE_IN, cartValue, cracksOf } from './engine.js?v=mybgu5ov';
+import { seeded, others, NAMES, ta } from '../demokit.js?v=mybgu5ov';
 
 const SAY = {
   '': {

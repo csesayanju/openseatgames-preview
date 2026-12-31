@@ -1,15 +1,15 @@
 // Sootwater board for the Open Seat Games website. Draws the valley map and sends moves;
 // the server decides what is legal.
-import { panes } from '../panes.js?v=mybfywjv';
-import { sceneDefs, tiers, stage, grain, put, puts, scatter, beside, blob, keep, noise, engine, markOf } from '../scenery.js?v=mybfywjv';
+import { panes } from '../panes.js?v=mybgu5ov';
+import { sceneDefs, tiers, stage, grain, put, puts, scatter, beside, blob, keep, noise, engine, markOf } from '../scenery.js?v=mybgu5ov';
 import { TYPES, TN, TILES, ROMAN, NODES, PORTS, EDGES, PORT_LINK, COAL_PRICES, IRON_PRICES, COAL_EMPTY, IRON_EMPTY, LOAN, LOAN_INCOME, MIN_INCOME, CANAL_COST, RAIL_COST, FIRST_SALE_BONUS, ERA_NAME,
-  checkBuild, checkLink, sellable, buildOptions, linkOptions, nextLevel, tileAt, linkOn, linkValue, eraScore, portsFor, network } from './engine.js?v=mybfywjv';
-import { PROLOGUE, TYPE_LORE, ERA_LORE, NODE_LORE } from './lore.js?v=mybfywjv';
-import { BANGLA } from './bangla.js?v=mybfywjv';
-import { DESI, TOWN_DESI } from './desi.js?v=mybfywjv';
-import { reword, swapper, wantsEnglish } from '../reword.js?v=mybfywjv';
-import { keyboard } from '../keys.js?v=mybfywjv';
-import { mover, turnOf } from '../moves.js?v=mybfywjv';
+  checkBuild, checkLink, sellable, buildOptions, linkOptions, nextLevel, tileAt, linkOn, linkValue, eraScore, portsFor, network } from './engine.js?v=mybgu5ov';
+import { PROLOGUE, TYPE_LORE, ERA_LORE, NODE_LORE } from './lore.js?v=mybgu5ov';
+import { BANGLA } from './bangla.js?v=mybgu5ov';
+import { DESI, TOWN_DESI } from './desi.js?v=mybgu5ov';
+import { reword, swapper, wantsEnglish } from '../reword.js?v=mybgu5ov';
+import { keyboard } from '../keys.js?v=mybgu5ov';
+import { mover, turnOf } from '../moves.js?v=mybgu5ov';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const PCOL = ['#D9480F', '#1C7ED6', '#2F9E44', '#AE3EC9'];

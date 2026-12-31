@@ -1,6 +1,6 @@
 // Floodward's "Watch a round" (played by web/demo.js on the real board, through the real engine): one tide.
-import { setup, KEEP, VILLAGES, TIDES } from './engine.js?v=mybfywjv';
-import { seeded, others, NAMES, ta } from '../demokit.js?v=mybfywjv';
+import { setup, KEEP, VILLAGES, TIDES } from './engine.js?v=mybgu5ov';
+import { seeded, others, NAMES, ta } from '../demokit.js?v=mybgu5ov';
 
 const SAY = {
   '': {

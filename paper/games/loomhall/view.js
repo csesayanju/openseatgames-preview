@@ -1,14 +1,14 @@
 // Loomhall board for the Open Seat Games website. Draws the server's view and sends moves;
 // the server decides what is legal.
-import { panes } from '../panes.js?v=mybfywjv';
+import { panes } from '../panes.js?v=mybgu5ov';
 import { COLOURS, MOTIFS, CN, MN, SIZE, CELLS, SPACES, ROWS, COLS, LINES, PATTERNS, FREE_STEPS, START_SILK, COLOUR_LINE, MOTIF_LINE, PAIR, FIRST, LATER, DISCARD, REFILL_AT,
-  colourOf, motifOf, tileName, cellName, stepsTo, silkCost, reachable, emptyCells, clothScore, scoreOf, patternDone, patternCells } from './engine.js?v=mybfywjv';
-import { PROLOGUE, COLOUR_LORE, MOTIF_LORE, PATTERN_LORE } from './lore.js?v=mybfywjv';
-import { BANGLA } from './bangla.js?v=mybfywjv';
-import { DESI } from './desi.js?v=mybfywjv';
-import { reword, swapper, wantsEnglish } from '../reword.js?v=mybfywjv';
-import { keyboard } from '../keys.js?v=mybfywjv';
-import { mover, turnOf } from '../moves.js?v=mybfywjv';
+  colourOf, motifOf, tileName, cellName, stepsTo, silkCost, reachable, emptyCells, clothScore, scoreOf, patternDone, patternCells } from './engine.js?v=mybgu5ov';
+import { PROLOGUE, COLOUR_LORE, MOTIF_LORE, PATTERN_LORE } from './lore.js?v=mybgu5ov';
+import { BANGLA } from './bangla.js?v=mybgu5ov';
+import { DESI } from './desi.js?v=mybgu5ov';
+import { reword, swapper, wantsEnglish } from '../reword.js?v=mybgu5ov';
+import { keyboard } from '../keys.js?v=mybgu5ov';
+import { mover, turnOf } from '../moves.js?v=mybgu5ov';
 const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
