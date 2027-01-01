@@ -1,7 +1,7 @@
 // Marchmoor's "Watch a round" (played by web/demo.js on the real board, through the real engine): place troops, take a region, complete a province, trade a set of cards.
-import { setup, income, FOLK, LAND, MIXED, SAME, PER_TROOP } from './engine.js?v=mybmwxe9';
-import { skinOf } from './view.js?v=mybmwxe9';
-import { seeded, others } from '../demokit.js?v=mybmwxe9';
+import { setup, income, FOLK, LAND, MIXED, SAME, PER_TROOP } from './engine.js?v=mycwufbn';
+import { skinOf } from './view.js?v=mycwufbn';
+import { seeded, others } from '../demokit.js?v=mycwufbn';
 
 const SAY = {
   '': {

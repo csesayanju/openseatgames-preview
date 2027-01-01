@@ -1,19 +1,20 @@
 // Open Seat Games website: a table room: lobby, the game board, the shared results panel, reactions.
-import { play, isMuted } from './sfx.js?v=mybmwxe9';
-import { deviceId, track } from './stats.js?v=mybmwxe9';
-import { qrSVG } from './qr.js?v=mybmwxe9';
-import { siteLook, wordsFor, SWATCH } from './looks.js?v=mybmwxe9';
-import { startMusic, stopMusic, isMusicOn } from './music.js?v=mybmwxe9';
-import { warmGame, GAMES, LOOKS, REACT, blurbFor, timeFor, SIDES, sideChips, pageLook, W, showLook, picker, bnOn, lookName, WS_API, $, esc, langHTML, lsSet, PID, myName, canShare, toast, rememberTable, forgetTable, turnAlert, setConn, tourMod, soundCheck, setTourButton, levelChips, quickChip, lsGet, newPid, siteBase, tableLink, gameLink, challengeFor, rememberCrew, API, busyHTML, bare } from './core.js?v=mybmwxe9';
-import { busyAt, busyRecheck } from './busy.js?v=mybmwxe9';
-import { DEMOS } from './games/demos.js?v=mybmwxe9';
-import { still } from './games/motion.js?v=mybmwxe9';
-import { wantsEnglish } from './games/reword.js?v=mybmwxe9';
-import { phoneBoard } from './phone.js?v=mybmwxe9';
-import { tape, playBack, closeReplay } from './replay.js?v=mybmwxe9';
-import { nightWords, planChips, togglePlan, timeLine, scoreHTML, listHTML, gameNo, champLine, nextName, askTV } from './night.js?v=mybmwxe9';
-import { tvPanel } from './tv.js?v=mybmwxe9';
-import { reviewWords } from './reviewwords.js?v=mybmwxe9';
+import { play, isMuted } from './sfx.js?v=mycwufbn';
+import { deviceId, track } from './stats.js?v=mycwufbn';
+import { qrSVG } from './qr.js?v=mycwufbn';
+import { siteLook, wordsFor, SWATCH } from './looks.js?v=mycwufbn';
+import { startMusic, stopMusic, isMusicOn } from './music.js?v=mycwufbn';
+import { warmGame, GAMES, LOOKS, REACT, blurbFor, timeFor, SIDES, sideChips, pageLook, W, showLook, picker, bnOn, lookName, WS_API, $, esc, langHTML, lsSet, PID, myName, canShare, toast, rememberTable, forgetTable, turnAlert, setConn, tourMod, soundCheck, setTourButton, levelChips, quickChip, lsGet, newPid, siteBase, tableLink, gameLink, challengeFor, rememberCrew, API, busyHTML, bare } from './core.js?v=mycwufbn';
+import { busyAt, busyRecheck } from './busy.js?v=mycwufbn';
+import { DEMOS } from './games/demos.js?v=mycwufbn';
+import { still } from './games/motion.js?v=mycwufbn';
+import { wantsEnglish } from './games/reword.js?v=mycwufbn';
+import { phoneBoard } from './phone.js?v=mycwufbn';
+import { makeDock } from './dock.js?v=mycwufbn';
+import { tape, playBack, closeReplay } from './replay.js?v=mycwufbn';
+import { nightWords, planChips, togglePlan, timeLine, scoreHTML, listHTML, gameNo, champLine, nextName, askTV } from './night.js?v=mycwufbn';
+import { tvPanel } from './tv.js?v=mycwufbn';
+import { reviewWords } from './reviewwords.js?v=mycwufbn';
 
 /* ================= room ================= */
 const BAR_ICON = {
@@ -46,7 +47,7 @@ export function roomView(code, key = '', big = false) {
   let shownResults = '', pickOpen = false, settingsOpen = false, resultHead = '';
   // move timer and last move: server clock offset, the last move seen, log lines added since your own last move
   let clockOff = 0, lastN = 0, warned = 0; const fresh = new Set();
-  const past = tape(); let phone = null; // the others' moves since yours (replay.js); the board's tabs on a phone (phone.js)
+  const past = tape(); let phone = null, dock = null; // (dock.js: the confirm button on a laptop) the others' moves since yours (replay.js); the board's tabs on a phone (phone.js)
   let heard = [], scores = null; // the others' newest log lines (copies, to read out), and the last scores read out
   const clockTimer = setInterval(() => { if (mode === 'game') renderTurn(); }, 1000);
 
@@ -341,7 +342,7 @@ export function roomView(code, key = '', big = false) {
       gameMod = mod;
       if (big || !m.room.tv) startMusic(lookName(m.room.game, m.room.skin) ? m.room.skin : m.room.game);
       gameView = mod.mount(gameEl, { send: sendMove, command: send, toast, table: true, skin: m.room.skin || '' });
-      if (tv) tv.board(gameEl); else phone = phoneBoard(gameEl, m.room.game, guideLook(), main);
+      if (tv) tv.board(gameEl); else { phone = phoneBoard(gameEl, m.room.game, guideLook(), main); dock = makeDock(gameEl); }
       setTourButton(true);
       // First time this device plays this game: show the illustrated How to play once the board has drawn.
       if (m.room.you >= 0 && lsGet(`howto-${m.room.game}`) !== '1') setTimeout(() => { if (alive && mode === 'game') gameTour(); }, 600);
@@ -500,7 +501,7 @@ export function roomView(code, key = '', big = false) {
    *  Nothing until that file has loaded, in games without points, or when the rows wouldn't add up. */
   let sheets = null;
   function scoreTable(r, rk, name) {
-    if (!sheets) { if (sheets === null) { sheets = false; import('./scores.js?v=mybmwxe9').then(m => { sheets = m; if (alive && mode === 'game') renderResults(); }).catch(() => { sheets = null; }); } return ''; }
+    if (!sheets) { if (sheets === null) { sheets = false; import('./scores.js?v=mycwufbn').then(m => { sheets = m; if (alive && mode === 'game') renderResults(); }).catch(() => { sheets = null; }); } return ''; }
     const s = snap.view && sheets.scoreSheet(r.game, snap.view, GAMES[r.game].engine, rk); if (!s) return '';
     const team = isTeam(rk), cols = team ? [0] : rk.map(x => x.seat), num = x => (x < 0 ? '−' + -x : String(x));
     const row = (label, cells, best) => `<tr><th scope="row">${esc(label)}</th>${cols.map(i => `<td${best && cells[i] === best ? ' class="best"' : cells[i] ? '' : ' class="nil"'}>${num(cells[i])}</td>`).join('')}</tr>`;
@@ -520,7 +521,7 @@ export function roomView(code, key = '', big = false) {
   function gotRecord(m) {
     if (!snap || snap.room.status !== 'over' || m.game !== snap.room.game) return;
     record = { game: m.game, rec: { first: m.first, moves: m.moves } };
-    import('./review.js?v=mybmwxe9').then(x => {
+    import('./review.js?v=mycwufbn').then(x => {
       if (!alive || !record || !record.rec || !snap || !snap.room.seats.length) return;
       const r = snap.room;
       try { stats = x.quickStats(GAMES[r.game].engine, record.rec, { look: rvLook(), names: r.seats.map(s => s.name), you: r.you, word: gameView && gameView.word }); } catch { record = false; }
@@ -540,7 +541,7 @@ export function roomView(code, key = '', big = false) {
     const r = snap.room, id = r.game, key = `review-${id}`; let past = []; try { past = JSON.parse(lsGet(key) || '[]'); } catch { /* start again */ }
     const mine = asked; // each game counts once in "your last reviews"
     track('review', id);
-    import('./review.js?v=mybmwxe9').then(x => x.openReview({ id, skin: r.skin || '', english: wantsEnglish(), name: bare(lookName(id, r.skin) || GAMES[id].meta.name), seats: r.seats.map(s => ({ name: s.name, bot: !!s.bot })), you: r.you, rec: record.rec, link: gameLink(id, 'review'), toast,
+    import('./review.js?v=mycwufbn').then(x => x.openReview({ id, skin: r.skin || '', english: wantsEnglish(), name: bare(lookName(id, r.skin) || GAMES[id].meta.name), seats: r.seats.map(s => ({ name: s.name, bot: !!s.bot })), you: r.you, rec: record.rec, link: gameLink(id, 'review'), toast,
       past: past.filter(p => p.at !== mine || p.code !== code).map(p => p.acc),
       onScore: acc => { lsSet(key, JSON.stringify([...past.filter(p => p.at !== mine || p.code !== code), { acc, at: mine, code }].slice(-10))); } })).catch(() => toast(W.loadFail));
   }
@@ -555,6 +556,7 @@ export function roomView(code, key = '', big = false) {
       return;
     }
     if (!rk || !rk.length) { el.hidden = true; el.innerHTML = ''; shownResults = ''; pickOpen = false; record = stats = null; asked = ''; return; }
+    if (r.you >= 0 && !r.stopped) lsSet('done-' + r.game, '1'); // no longer new to this game (newTo in core.js)
     if (r.review === 'yes') askRecord(r);
     const name = i => (r.seats[i] ? r.seats[i].name : '?'), top = rk[0].points;
     // the engine's order already applies its tie-breaks; only games that mark winners (shared wins, teams) can have several
@@ -714,7 +716,7 @@ export function roomView(code, key = '', big = false) {
     // the coach needs the suggested moves: they are on, or you are the host with only bots to play against
     const canTeach = r.you >= 0 && r.status === 'playing' && !r.weekly && (r.hints || (r.isHost && alone()));
     closeReveal(); hold('tour', true);
-    import('./coach.js?v=mybmwxe9').then(c => {
+    import('./coach.js?v=mycwufbn').then(c => {
       if (!alive || mode !== 'game') return;
       c.shortGuide({ id, look: guideLook(), name: guideName(), teach: canTeach && !coach && !learning, done: key => {
         lsSet(`howto-${id}`, '1');
@@ -730,8 +732,8 @@ export function roomView(code, key = '', big = false) {
   function startCoach() {
     const r = snap.room, id = r.game, look = guideLook(), name = guideName();
     sessionStorage.setItem('osg-learn', code);
-    if (r.isHost && alone()) { if (!r.hints) send({ t: 'hints', on: true }); if (r.level !== 'easy') send({ t: 'level', level: 'easy' }); }
-    Promise.all([import('./coach.js?v=mybmwxe9'), import(`./games/${id}/howto.js?v=mybmwxe9`)]).then(([c, h]) => {
+    if (r.isHost && alone()) { if (!r.hints) send({ t: 'hints', on: true }); if (r.level !== 'first') send({ t: 'level', level: 'first' }); }
+    Promise.all([import('./coach.js?v=mycwufbn'), import(`./games/${id}/howto.js?v=mycwufbn`)]).then(([c, h]) => {
       if (!alive || mode !== 'game' || snap.room.game !== id) return;
       coach = c.makeCoach({ id, code, look, name, slides: look && h.skinned ? h.skinned(look) : h.slides }); renderHints(); seeCoach();
     }).catch(() => {}); // the suggested moves are still there
@@ -749,7 +751,7 @@ export function roomView(code, key = '', big = false) {
     const id = snap.room.game, skin = snap.room.skin || '';
     if (!DEMOS[id]) return rulesTour();
     closeReveal(); hold('tour', true);
-    import('./demo.js?v=mybmwxe9').then(d => d.playDemo({ id, skin, english: wantsEnglish(), name: guideName(),
+    import('./demo.js?v=mycwufbn').then(d => d.playDemo({ id, skin, english: wantsEnglish(), name: guideName(),
       onClose: () => { lsSet(`howto-${id}`, '1'); hold('tour', false); }, onRules: rulesTour })).catch(rulesTour);
     return true;
   }
@@ -758,7 +760,7 @@ export function roomView(code, key = '', big = false) {
     if (mode !== 'game' || !snap) return false;
     const id = snap.room.game, skin = snap.room.skin || '', name = lookName(id, skin) || (GAMES[id] && GAMES[id].meta.name) || id;
     closeReveal(); hold('tour', true);
-    Promise.all([tourMod(), import(`./games/${id}/howto.js?v=mybmwxe9`)])
+    Promise.all([tourMod(), import(`./games/${id}/howto.js?v=mycwufbn`)])
       .then(([t, g]) => t.startTour({ steps: (skin && g.skinned ? g.skinned(skin) : g.slides).map(sl => ({ ...sl, html: true, pad: 6 })), key: `osg-howto-${id}`, onClose: () => hold('tour', false),
         artClass: { glasshouse: 'gh', tidemark: 'tm', fogbound: 'fb', emberdeep: 'ed', kitefall: 'kf', ironvale: 'iv', steamreach: 'sr', nightfeast: 'nf', loomhall: 'lh', footlight: 'fl', dawnchalk: 'dc', floodward: 'fw', glimpse: 'gl', hopnight: 'hn',
   shoalhold: 'sh',
@@ -780,7 +782,7 @@ export function roomView(code, key = '', big = false) {
     clearTimeout(tasteTimer); startMusic(theme);
     tasteTimer = setTimeout(() => { if (mode === 'lobby') stopMusic(); }, 3000);
   }
-  function teardownGame() { coach = null; closeReplay(); past.clear(); if (phone) phone.destroy(); phone = null; const gd = $('pf-guide'); if (gd) gd.remove(); closeReveal(); if (document.querySelector('.pf-review')) import('./review.js?v=mybmwxe9').then(x => x.closeReview()).catch(() => {}); record = stats = null; asked = ''; hold('tour', false); main.classList.remove('pf-ingame'); stopMusic(); gameMod = null; lastSeq = null; setTourButton(false); tourMod().then(t => t.closeTour()).catch(() => {}); if (document.querySelector('.pf-demo')) import('./demo.js?v=mybmwxe9').then(d => d.closeDemo()); toldTurns.clear(); moment = null; if (gameView) { gameView.destroy(); gameView = null; } gameEl = null; }
+  function teardownGame() { coach = null; closeReplay(); past.clear(); if (phone) phone.destroy(); phone = null; if (dock) dock.stop(); dock = null; const gd = $('pf-guide'); if (gd) gd.remove(); closeReveal(); if (document.querySelector('.pf-review')) import('./review.js?v=mycwufbn').then(x => x.closeReview()).catch(() => {}); record = stats = null; asked = ''; hold('tour', false); main.classList.remove('pf-ingame'); stopMusic(); gameMod = null; lastSeq = null; setTourButton(false); tourMod().then(t => t.closeTour()).catch(() => {}); if (document.querySelector('.pf-demo')) import('./demo.js?v=mycwufbn').then(d => d.closeDemo()); toldTurns.clear(); moment = null; if (gameView) { gameView.destroy(); gameView = null; } gameEl = null; }
 
   function skinPicker(r, g) {
     const ks = g ? (g.meta.skins || []).filter(k => LOOKS[k] && LOOKS[k].games[r.game]) : [];
@@ -883,7 +885,7 @@ export function roomView(code, key = '', big = false) {
     const a = t.dataset.act;
     if (t.dataset.shortgame !== undefined) { const on = t.getAttribute('aria-pressed') !== 'true'; lsSet('quick-' + snap.room.game, on ? '1' : ''); send({ t: 'quick', on }); return; }
     if (t.dataset.tmr !== undefined) { send({ t: 'timer', sec: +t.dataset.tmr }); return; }
-    if (t.dataset.blvl) { lsSet('level', t.dataset.blvl); send({ t: 'level', level: t.dataset.blvl }); return; }
+    if (t.dataset.blvl) { if (t.dataset.blvl !== 'first') lsSet('level', t.dataset.blvl); send({ t: 'level', level: t.dataset.blvl }); return; }
     if (t.dataset.myside !== undefined) { lsSet('side-' + snap.room.game, t.dataset.myside); send({ t: 'side', side: t.dataset.myside }); return; }
     if (a === 'review') { showReview(); return; }
     if (a === 'nextgame') { plan = null; t.disabled = true; setTimeout(() => { t.disabled = false; }, 1500); send({ t: 'next' }); return; }

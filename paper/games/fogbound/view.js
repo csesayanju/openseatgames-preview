@@ -1,15 +1,15 @@
 // Fogbound board for the Open Seat Games website. Draws the archipelago and sends moves;
 // the server decides what is legal and keeps the Smuggler's position secret.
-import { PIECES_FB, SWIM, landmark } from './isles.js?v=mybmwxe9';
-import { panes } from '../panes.js?v=mybmwxe9';
-import { beside, sceneDefs, tiers, stage, grain, blob, sheet, put, keep, noise } from '../scenery.js?v=mybmwxe9';
-import { NODES, EDGES, NAMES, HARBOURS, ADJ, DROPS_TO_WIN, NIGHT_LENGTH, FAST_SAILS, SAIL, smugglerMoves, isOpenHarbour, boatsOf } from './engine.js?v=mybmwxe9';
-import { ROLE_LORE, ISLE_LORE } from './lore.js?v=mybmwxe9';
-import { BANGLA } from './bangla.js?v=mybmwxe9';
-import { DESI } from './desi.js?v=mybmwxe9';
-import { reword, swapper, wantsEnglish } from '../reword.js?v=mybmwxe9';
-import { keyboard } from '../keys.js?v=mybmwxe9';
-import { mover, turnOf } from '../moves.js?v=mybmwxe9';
+import { PIECES_FB, SWIM, landmark } from './isles.js?v=mycwufbn';
+import { panes } from '../panes.js?v=mycwufbn';
+import { beside, sceneDefs, tiers, stage, grain, blob, sheet, put, keep, noise } from '../scenery.js?v=mycwufbn';
+import { NODES, EDGES, NAMES, HARBOURS, ADJ, DROPS_TO_WIN, NIGHT_LENGTH, FAST_SAILS, SAIL, smugglerMoves, isOpenHarbour, boatsOf } from './engine.js?v=mycwufbn';
+import { ROLE_LORE, ISLE_LORE } from './lore.js?v=mycwufbn';
+import { BANGLA } from './bangla.js?v=mycwufbn';
+import { DESI } from './desi.js?v=mycwufbn';
+import { reword, swapper, wantsEnglish } from '../reword.js?v=mycwufbn';
+import { keyboard } from '../keys.js?v=mycwufbn';
+import { mover, turnOf } from '../moves.js?v=mycwufbn';
 const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

@@ -1,6 +1,6 @@
 // Shoalhold's "Watch a round" (played by web/demo.js on the real board, through the real engine): three steps, a secret current, and the islands score.
-import { setup, HEXES, cardOf, SETTLERS, HUT_WORTH, STEPS } from './engine.js?v=mybmwxe9';
-import { seeded, others, NAMES } from '../demokit.js?v=mybmwxe9';
+import { setup, HEXES, cardOf, SETTLERS, HUT_WORTH, STEPS } from './engine.js?v=mycwufbn';
+import { seeded, others, NAMES } from '../demokit.js?v=mycwufbn';
 
 const SAY = {
   '': {
